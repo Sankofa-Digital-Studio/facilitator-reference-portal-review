@@ -1,0 +1,36 @@
+name: Portal quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - run: npm ci --ignore-scripts
+      - run: git diff --check HEAD^ HEAD
+      - run: npm run lint
+      - run: npm test
+      - run: node scan.js
+      - run: npm audit --audit-level=high
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run test:browser
+      - name: Package preview
+        run: |
+          mkdir -p preview
+          cp index.html style.css app.js rules.js preview/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: browser-evidence
+          path: test-results
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-portal-preview
+          path: preview

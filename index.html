@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facilitator reference review</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body><main>
+<header><p class="label">Synthetic demonstration</p><h1>Facilitator reference review</h1><p>Use fictional identities, references and results throughout.</p></header>
+<form id="review">
+<section><h2>Assignment and evidence</h2>
+<label>Subject<input name="subject" required maxlength="100"></label>
+<label>Semester<select name="semester" required><option value="">Choose semester</option><option>1</option><option>2</option></select></label>
+<label>Role<select name="role" required><option value="">Choose role</option><option>Facilitated</option><option>Moderated</option><option>Facilitated and moderated</option></select></label>
+<label class="check"><input type="checkbox" name="allocation">Confirm synthetic allocation</label>
+<label>Suggested wording<select name="suggestion"><option value="">Choose wording if useful</option><option>Used a formative check during the observed session.</option><option>Evidence supports a follow-up observation.</option></select></label>
+<label>Finding<textarea name="finding" required maxlength="700"></textarea></label>
+<label>Evidence reference<input name="evidence" required maxlength="160"></label>
+<label>Evidence date<input name="evidenceDate" type="date" required></label>
+</section>
+<section><h2>Assessment result</h2>
+<label>Result type<select name="metric"><option value="">No result</option><option value="individual">Individual final mark</option><option value="average">Cohort average</option><option value="pass">Cohort pass rate</option></select></label>
+<fieldset id="percentage" hidden disabled><legend>Percentage result</legend>
+<label>Percentage<input name="result" type="number" min="0" max="100" step="any" required></label>
+</fieldset>
+<fieldset id="individual" hidden disabled><legend>Synthetic distinction rule</legend>
+<label class="check"><input type="checkbox" name="markVerified">Individual final mark verified</label>
+<label>Awarding body<input name="body" maxlength="120"></label>
+<label>Policy reference<input name="policy" maxlength="160"></label>
+<label>Synthetic threshold (%)<input name="threshold" type="number" min="0" max="100" step="any"></label>
+<label class="check"><input type="checkbox" name="ruleVerified">Applicability of synthetic rule verified</label>
+</fieldset>
+<fieldset id="cohort" hidden disabled><legend>Cohort counts</legend>
+<label>Passes<input name="passes" type="number" min="0" required></label>
+<label>Eligible learners<input name="eligible" type="number" min="1" required></label>
+</fieldset>
+</section>
+<section><h2>Reviewer decision</h2>
+<label>Reviewer name<input name="reviewer" required maxlength="100"></label>
+<label>Review date<input name="reviewDate" type="date" required></label>
+<label>Endorsement<select name="endorsement" required><option value="">Choose endorsement</option><option>No endorsement</option><option>Recommend</option><option>Recommend with development actions</option><option>Do not recommend</option></select></label>
+<div class="actions"><button type="submit">Approve example</button><button type="reset">Reset example</button></div>
+<p id="feedback" role="status"></p>
+</section></form>
+<article id="printable" aria-label="Reference preview"><p class="label">Synthetic demonstration</p><h2 id="status">DRAFT</h2>
+<dl id="preview"></dl><button id="print" type="button">Print review</button></article>
+</main></body></html>
