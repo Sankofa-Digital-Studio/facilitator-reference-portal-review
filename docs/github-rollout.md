@@ -14,3 +14,9 @@
 4. After an approved deployment, smoke-test draft output, the approval reset and a verified synthetic distinction. If any fail, redeploy the last verified artifact and attach the failed and restored commit hashes to the release record.
 
 The demo uses browser memory and sends no form data. Approval is a local workflow example. The loopback test server serves an explicit allowlist of static files.
+
+## GitHub Pages release
+
+After the deployment-ready PR lands, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Use the **github-pages** environment for the public synthetic demo and restrict deployment to **main**. Configure a maintainer review where available. Run **Portal quality** manually against **main** when the release is approved. The workflow waits for the verification job and publishes the four-file preview package, then checks the homepage and its assets. Use the deployment URL reported by the workflow.
+
+For rollback, revert the affected change through a PR to restore the last verified content on **main**, then run the same workflow. Inspect the completed deployment and smoke check before reporting recovery.
