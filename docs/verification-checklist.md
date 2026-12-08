@@ -13,3 +13,7 @@ Use synthetic identities and results for these checks.
 | Inspect the public repository | Examples use synthetic records and the links resolve. |
 
 Record the portal version, browser, date, observed result and any reproduction details for each test. These are proposed acceptance checks for a portal implementation.
+
+## Implementation verification
+
+The synthetic workflow passed on Chromium 159.0.8154.6 and WebKit 27.2 with an iPhone 13 viewport on 8 December 2026. The tests covered blank and explicit endorsement, edit-after-approval, cohort calculations, distinction requirements, the print button, and the draft and approved layouts under print media. Chromium also generated PDFs for fresh draft, approved example, and edited draft. WebKit used print media emulation.

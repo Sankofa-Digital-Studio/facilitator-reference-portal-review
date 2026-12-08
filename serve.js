@@ -1,0 +1,24 @@
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+
+const files = new Map([
+  ["/", ["index.html", "text/html"]], ["/style.css", ["style.css", "text/css"]],
+  ["/app.js", ["app.js", "text/javascript"]], ["/rules.js", ["rules.js", "text/javascript"]],
+]);
+createServer(async (request, response) => {
+  const file = files.get(request.url);
+  if (!file) {
+    response.writeHead(404).end();
+    return;
+  }
+  try {
+    const body = await readFile(new URL(file[0], import.meta.url));
+    response.writeHead(200, {
+      "Content-Type": file[1],
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    }).end(body);
+  } catch {
+    response.writeHead(500).end();
+  }
+}).listen(Number(process.env.PORTAL_PORT || 4173), "127.0.0.1");

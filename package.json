@@ -1,0 +1,1 @@
+{"name":"facilitator-reference-portal-review","private":true,"type":"module","scripts":{"test":"node --test rules.test.js","lint":"node --check app.js && node --check rules.js && node --check browser.spec.js","test:browser":"playwright test"},"devDependencies":{"@playwright/test":"^1.58.0"}}
