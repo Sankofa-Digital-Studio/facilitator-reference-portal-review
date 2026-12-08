@@ -3,8 +3,8 @@
 | Environment | Entry point | Release control |
 | --- | --- | --- |
 | Local | `node serve.js` on loopback | Synthetic records only. Run unit and browser checks before pushing. |
-| Preview | Download the `synthetic-portal-preview` artifact from a successful Actions run and serve its four files over HTTP | Use the PR commit SHA and inspect the accompanying browser evidence. An isolated preview host can serve the same artifact when configured. |
-| Production | Proposed public demo environment | A repository maintainer must approve the exact tested commit before deploying. Production hosting and deployment are outside this PR. |
+| Preview | Download the `synthetic-portal-preview` artifact from a successful Actions run and serve its four files over HTTP | Use the PR commit SHA and inspect the accompanying browser evidence. Use a protected Vercel Preview for hosted checks. |
+| Production | Vercel Production on an approved domain | A repository maintainer must approve the exact tested commit before deploying. Production hosting and deployment are outside this PR. |
 
 ## Repository setup
 
@@ -15,8 +15,8 @@
 
 The demo uses browser memory and sends no form data. Approval is a local workflow example. The loopback test server serves an explicit allowlist of static files.
 
-## GitHub Pages release
+## Vercel release
 
-After the deployment-ready PR lands, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Use the **github-pages** environment for the public synthetic demo and restrict deployment to **main**. Configure a maintainer review where available. Run **Portal quality** manually against **main** when the release is approved. The workflow waits for the verification job and publishes the four-file preview package, then checks the homepage and its assets. Use the deployment URL reported by the workflow.
+Use the Sankofa Vercel project linked to this repository. Enable Deployment Protection and verify that anonymous visitors cannot access the preview before sharing its URL. The noindex response header is a search indexing directive. Deployment Protection governs access.
 
-For rollback, revert the affected change through a PR to restore the last verified content on **main**, then run the same workflow. Inspect the completed deployment and smoke check before reporting recovery.
+Vercel builds the four synthetic demo files into dist. Before promoting, verify the matching commit passed GitHub Actions and check endorsement, distinctions, and draft printing on the protected preview. Promote only the approved deployment and use Vercel rollback to restore the last verified deployment if the smoke checks fail.
