@@ -21,4 +21,4 @@ createServer(async (request, response) => {
   } catch {
     response.writeHead(500).end();
   }
-}).listen(4173, "127.0.0.1");
+}).listen(Number(process.env.PORTAL_PORT || 4173), "127.0.0.1");
