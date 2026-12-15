@@ -2,6 +2,11 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 
 const files = new Map([
+  ["/reference-status.css", ["reference-status.css", "text/css"]],
+  ["/sankofa-portal.css", ["sankofa-portal.css", "text/css"]],
+  ["/mtbs.css", ["mtbs.css", "text/css"]],
+  ["/mtbs-school.png", ["mtbs-school.png", "image/png"]],
+
   ["/demo.html", ["demo.html", "text/html"]],
   ["/welkom.js", ["welkom.js", "text/javascript"]],
   ["/welkom-subjects.js", ["welkom-subjects.js", "text/javascript"]],

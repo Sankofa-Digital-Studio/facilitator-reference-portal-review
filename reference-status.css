@@ -1,0 +1,61 @@
+.sk-reference-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  color: var(--sk-reference-ink, #112d49);
+  background: var(--sk-reference-surface, #f2f6fb);
+  border-inline-start: 4px solid var(--sk-reference-accent, #dba12d);
+  border-radius: 0.625rem;
+  overflow-wrap: anywhere;
+}
+.sk-reference-status > :first-child {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.sk-reference-status p {
+  margin: 0.25rem 0 0;
+  line-height: 1.5;
+  font-size: 0.9375rem;
+}
+.sk-ref-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.sk-ref-actions :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1rem;
+  color: white;
+  background: var(--sk-reference-ink, #112d49);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sk-ref-actions :is(button, a):hover {
+  text-decoration: underline;
+}
+.sk-ref-actions :is(button, a):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -5px;
+}
+@media (max-width: 32rem) {
+  .sk-ref-actions,
+  .sk-ref-actions > * {
+    flex: 1 1 100%;
+  }
+}
+@media print {
+  .sk-ref-actions {
+    display: none;
+  }
+}

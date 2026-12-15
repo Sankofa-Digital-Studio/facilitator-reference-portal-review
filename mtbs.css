@@ -1,0 +1,63 @@
+/* Multi Tech Business School, Welkom. Screen styling stays separate from A4 output. */
+:root {
+  --mtbs-primary: #361c67;
+  --mtbs-focus: #713596;
+  --sk-reference-ink: var(--mtbs-primary);
+  --sk-reference-surface: #f6f2fb;
+  --sk-reference-accent: #9845a8;
+}
+@media screen {
+  body.bg-slate-100 {
+    background: linear-gradient(#ede7f6, #f7f6fa 38rem);
+    color: #2d233c;
+    font-family: Assistant, "Segoe UI", system-ui, sans-serif;
+  }
+  body .bg-mtbs-navy, body .bg-mtbs-blue { background-color: var(--mtbs-primary); }
+  body .text-mtbs-navy, body .text-mtbs-blue { color: var(--mtbs-primary); }
+  body .border-mtbs-navy { border-color: var(--mtbs-primary); }
+  body .bg-amber-500 { background: #ede7f6; color: #361c67; }
+  body .text-amber-300, body .text-amber-400 { color: #efd5fa; }
+  body .bg-blue-50 { background-color: #f4effa; }
+  body header.bg-mtbs-navy { border-bottom: 4px solid #b867c8; box-shadow: none; }
+  header nav button { min-height: 40px; }
+  header nav button.bg-amber-500 { background: white; }
+  .school-mark { display: block; background: white; width: 70px; height: 58px; object-fit: contain; border-radius: 7px; padding: 3px; }
+  #view-portal > div:first-child, .screen-panel, #view-letter > div {
+    border-radius: 12px; border-color: #dbd3e6;
+    box-shadow: 0 3px 9px #361c6708;
+  }
+  #view-portal h1 { font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.025em; }
+  #view-portal h2 { line-height: 1.3; }
+  .screen-panel > div:first-child p { font-size: .94rem; max-width: 76ch; }
+  .screen-panel .text-slate-500 { color: #574e64; }
+  .screen-panel .subject-panel { border-color: #d3c6e5; }
+  .screen-panel .subject-panel summary { color: var(--mtbs-primary); }
+  .step-pill.bg-mtbs-navy, .step-pill.bg-amber-500 { background: #361c67; color: white; }
+  .step-pill.bg-mtbs-navy *, .step-pill.bg-amber-500 * { color: inherit; }
+  .step-pill:hover, .endorse-btn[aria-pressed=true] { box-shadow: inset 0 0 0 2px #713596; }
+  .sk-ref-actions button { background: #361c67; color: white; padding: .65rem 1.15rem; border-radius: 7px; font-weight: 600; }
+  .sk-ref-actions button:hover { background: #522e86; }
+  #printable-letter-area { overflow-wrap: anywhere; }
+  #printable-letter-area .letter-signature-line { max-width: 100%; }
+  @media (max-width: 680px) {
+    body header.sticky { position: static; }
+    header nav { width: 100%; justify-content: space-between; }
+    header nav button { flex: 1; padding-inline: .3rem !important; }
+    header nav i { display: none !important; }
+    .school-mark { width: 55px; height: 48px; }
+    #view-portal > div:first-child .shrink-0 { min-width: 0; }
+    .screen-panel, .screen-panel > *, main, #printable-letter-area { min-width: 0; }
+    .screen-panel input, .screen-panel select, .screen-panel textarea { font-size: 1rem; max-width: 100%; }
+    .screen-panel .flex { flex-wrap: wrap; }
+    .screen-panel .flex > * { min-width: 0; }
+  }
+}
+
+@media screen {
+  .step-name { font-size: .84rem; line-height: 1.3; }
+  .step-pill.border-mtbs-navy { background: #ede7f6; color: #361c67; }
+  @media (max-width: 600px) {
+    #view-portal .grid-cols-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .step-name { font-size: .78rem; }
+  }
+}
