@@ -1,0 +1,77 @@
+/* Vanilla adaptation of Sankofa Visual Template Library
+   src/library/foundations/Button.jsx (primary, secondary and disabled states).
+   Scoped to Welkom controls so the A4 document keeps its own typography. */
+@media screen {
+  .screen-panel button:is(.bg-mtbs-navy, .bg-amber-500),
+  .subject-record-actions button,
+  #printable-letter-area .no-print button {
+    min-block-size: 44px;
+    padding: .5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: .75rem;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .screen-panel button.bg-amber-500,
+  #save-subject-record {
+    color: #020617;
+    background-color: #f59e0b;
+    border-color: #f59e0b;
+  }
+
+  .screen-panel button.bg-amber-500:enabled:hover,
+  #save-subject-record:enabled:hover {
+    background-color: #fbbf24;
+  }
+
+  .screen-panel button.bg-mtbs-navy,
+  #printable-letter-area .no-print button {
+    background-color: var(--mtbs-primary, #0b2545);
+    color: white;
+  }
+
+  .screen-panel button.bg-mtbs-navy:enabled:hover,
+  #printable-letter-area .no-print button:enabled:hover {
+    border-color: #fbbf24;
+  }
+
+  .subject-record-actions button:not(#save-subject-record) {
+    border-color: #94a3b8;
+    color: var(--mtbs-primary, #0b2545);
+  }
+
+  .screen-panel :is(input[type="text"], input[type="number"], input:not([type]), select, textarea) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: 44px;
+    padding: .625rem .875rem;
+    border: 1px solid #8292a7;
+    border-radius: .75rem;
+    color: #0f172a;
+    background-color: white;
+    font-size: 1rem;
+  }
+
+  .screen-panel :is(input, textarea)::placeholder {
+    color: #526277;
+    opacity: 1;
+  }
+
+  .screen-panel :is(button, input, select, textarea):disabled {
+    cursor: not-allowed;
+    opacity: .6;
+  }
+
+  body :is(button, a, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--mtbs-focus, #134074);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px white;
+  }
+
+  body :is(button, a, input, select, textarea, summary) {
+    scroll-margin-block: 8rem 1rem;
+  }
+}

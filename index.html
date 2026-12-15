@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multitech Business School (Welkom) — 2026 Facilitator Reference Portal</title>
+  <title>Multi Tech Business School (Welkom) — 2026 Facilitator Reference Portal</title>
   <meta name="robots" content="noindex, nofollow" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" href="./mtbs-school.png" />
   <link rel="stylesheet" href="./portal.css" />
   <link rel="stylesheet" href="./portal-icons.css" />
   <link rel="stylesheet" href="./welkom-subjects.css" />
@@ -99,6 +97,9 @@
       #cottage-stamp-box > div { height: 24mm; width: 48mm; }
     }
   </style>
+  <link rel="stylesheet" href="./reference-status.css" />
+  <link rel="stylesheet" href="./sankofa-portal.css" />
+  <link rel="stylesheet" href="./mtbs.css" />
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
@@ -122,7 +123,7 @@
 
       <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
         <p class="text-xs text-slate-500">
-          Please review how this section will appear on your official Multitech Business School (Welkom) reference record before confirming and saving:
+          Check how this section reads in the draft. You can return to edit it.
         </p>
         <div id="preview-modal-body" class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 font-serif text-sm text-slate-800 leading-relaxed space-y-3"></div>
       </div>
@@ -132,63 +133,19 @@
           <i class="fa-solid fa-pen"></i><span>Cancel &amp; Keep Editing</span>
         </button>
         <button type="button" id="preview-confirm-btn" data-welkom-click="1" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-2">
-          <i class="fa-solid fa-check"></i><span>Confirm &amp; Save Section</span>
+          <i class="fa-solid fa-check"></i><span>Use in draft</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- SIMULATED 09:00 AM COMPUTER & EMAIL NOTIFICATION POP-UP MODAL           -->
-  <!-- ======================================================================= -->
-  <div id="reminder-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
-      <div class="bg-mtbs-navy text-white px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="w-3 h-3 rounded-full bg-amber-400 animate-ping"></span>
-          <h3 class="font-bold text-sm sm:text-base tracking-wide">09:00 AM Automated Reminder Preview</h3>
-        </div>
-        <button data-welkom-click="2" class="text-slate-300 hover:text-white p-1" aria-label="Close">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-      <div class="p-6 space-y-4">
-        <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl text-xs sm:text-sm text-amber-950">
-          <strong>Schedule Rule Active:</strong> Sent to Employer's Computer &amp; Email at <strong>09:00 AM (Mon–Sat)</strong> from <strong>Day 4 to Day 7</strong>. Automatically skips <strong>Sundays</strong> and stops immediately upon completion.
-        </div>
-        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2 text-xs sm:text-sm">
-          <div class="flex justify-between text-slate-500 border-b border-slate-200 pb-2">
-            <span><strong>To:</strong> Academic Head / Campus Manager (MTBS Welkom)</span>
-            <span class="font-mono text-amber-700 font-semibold" id="modal-day-badge">Day 4 of 7</span>
-          </div>
-          <p class="font-semibold text-slate-900 pt-1">Subject: [Action Required] MTBS 2026 Facilitator Reference Log — 3 Days Remaining</p>
-          <p class="text-slate-600 leading-relaxed">
-            Good morning, this is your scheduled 09:00 AM reminder to complete the 2026 Facilitator Performance &amp; Reference Log for Multitech Business School (Welkom). Once printed, please apply the <strong>College / School Stamp</strong> and signature (printing costs are fully reimbursed).
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-          <button data-welkom-click="3" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
-            <i class="fa-solid fa-bell"></i> Test Computer Pop-Up
-          </button>
-          <button data-welkom-click="2" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl transition">
-            Got It
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- TOP INSTITUTIONAL HEADER & 7-DAY COUNTDOWN BANNER (GOOGLE SITE STYLE)   -->
   <!-- ======================================================================= -->
   <header class="bg-mtbs-navy text-white shadow-md sticky top-0 z-40 no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500 text-mtbs-navy font-extrabold flex items-center justify-center text-lg shadow-inner shrink-0">
-          MTBS
-        </div>
+        <img class="school-mark" src="./mtbs-school.png" alt="" width="70" height="58" />
         <div>
-          <div class="font-bold text-sm sm:text-base tracking-tight leading-tight">Multitech Business School</div>
+          <div class="font-bold text-sm sm:text-base tracking-tight leading-tight">Multi Tech Business School</div>
           <div class="text-xs text-amber-300 font-medium">Welkom Campus • 2026 Facilitator Reference Portal</div>
         </div>
       </div>
@@ -204,38 +161,10 @@
         <button data-welkom-click="6" id="nav-letter" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-200 hover:text-white transition">
           <i class="fa-solid fa-stamp mr-1.5"></i>Letter &amp; Print
         </button>
-        <a href="/reference-portal" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-amber-300 hover:text-white transition" title="Open A4 Even-Page Print Engine">
-          A4 Print Edition &rarr;
-        </a>
       </nav>
     </div>
 
-    <!-- 7-Day Window & 09:00 AM Mon-Sat Notification Status Strip -->
-    <div class="bg-mtbs-blue/90 border-t border-white/10 px-4 sm:px-6 py-2">
-      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 text-slate-100">
-          <i class="fa-solid fa-hourglass-half text-amber-400"></i>
-          <span><strong>7-Day Window:</strong> <span id="window-status-text">Active (Day 4 of 7 — 3 Days Left)</span></span>
-          <span class="hidden md:inline text-slate-300">• 09:00 AM computer &amp; email alerts (Mon–Sat, skips Sunday)</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <label for="sim-day-select" class="text-slate-300 hidden sm:inline">Simulate Day:</label>
-          <select id="sim-day-select" data-welkom-change="0" class="bg-mtbs-navy text-white border border-white/20 rounded-lg px-2 py-1 text-xs focus:outline-none">
-            <option value="1">Day 1 (Quiet)</option>
-            <option value="2">Day 2 (Quiet)</option>
-            <option value="3">Day 3 (Quiet)</option>
-            <option value="4" selected>Day 4 (09:00 Alert)</option>
-            <option value="5">Day 5 (09:00 Alert)</option>
-            <option value="6">Day 6 (09:00 Alert)</option>
-            <option value="7">Day 7 (Final Day)</option>
-            <option value="sunday">Sunday (Paused)</option>
-          </select>
-          <button data-welkom-click="7" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 px-2.5 py-1 rounded-lg font-medium transition">
-            <i class="fa-solid fa-bell mr-1"></i>Preview Alert
-          </button>
-        </div>
-      </div>
-    </div>
+
   </header>
 
   <!-- ======================================================================= -->
@@ -253,17 +182,17 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-mtbs-blue bg-blue-50 px-3 py-1 rounded-full mb-2">
-              <i class="fa-solid fa-sparkles text-amber-500"></i> Smart Guided Assessment
+              <i class="fa-solid fa-sparkles text-amber-500"></i> MTBS Welkom
             </span>
             <h1 class="text-xl sm:text-2xl font-extrabold text-mtbs-navy tracking-tight">
-              2026 Facilitator &amp; Lecturer Reference Log
+              2026 facilitator reference
             </h1>
             <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">
-              Thank you for documenting my 2026 tenure at Multitech Business School (Welkom). Use the sections to add what you know. Open the draft below at any time and leave uncertain details for MTBS to confirm.
+              Enter what you know about the facilitator’s work at Welkom. View the draft at any time. Leave dates, results and other details you cannot verify for MTBS to confirm.
             </p>
           </div>
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 shrink-0 min-w-[190px]">
-            <div class="text-[11px] text-slate-500 font-medium">Completion Progress</div>
+            <div class="text-[11px] text-slate-500 font-medium">Current step</div>
             <div class="flex items-center justify-between mt-0.5">
               <span id="progress-label" class="text-base font-extrabold text-mtbs-navy">Screen 1 of 6</span>
               <span id="progress-percent" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">17%</span>
@@ -278,27 +207,27 @@
         <div class="grid grid-cols-6 gap-1.5 sm:gap-2.5 pt-4">
           <button data-welkom-click="8" id="step-pill-1" title="01. Verification & Subjects" class="step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border-2 border-mtbs-navy bg-blue-50/80 text-mtbs-navy transition">
             <i class="fa-solid fa-id-card-clip text-sm sm:text-base"></i>
-            <span class="text-[10px] font-bold mt-1">01</span>
+            <span class="step-name font-bold mt-1">Details</span>
           </button>
           <button data-welkom-click="9" id="step-pill-2" title="02. Lecturing & Delivery" class="step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition">
             <i class="fa-solid fa-chalkboard-user text-sm sm:text-base"></i>
-            <span class="text-[10px] font-bold mt-1">02</span>
+            <span class="step-name font-bold mt-1">Teaching</span>
           </button>
           <button data-welkom-click="10" id="step-pill-3" title="03. Subject Artefacts" class="step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition">
             <i class="fa-solid fa-layer-group text-sm sm:text-base"></i>
-            <span class="text-[10px] font-bold mt-1">03</span>
+            <span class="step-name font-bold mt-1">Materials</span>
           </button>
           <button data-welkom-click="11" id="step-pill-4" title="04. EdTech & Digital Tools" class="step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition">
             <i class="fa-solid fa-microchip text-sm sm:text-base"></i>
-            <span class="text-[10px] font-bold mt-1">04</span>
+            <span class="step-name font-bold mt-1">Digital tools</span>
           </button>
           <button data-welkom-click="12" id="step-pill-5" title="05. Conduct & Endorsement" class="step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition">
             <i class="fa-solid fa-award text-sm sm:text-base"></i>
-            <span class="text-[10px] font-bold mt-1">05</span>
+            <span class="step-name font-bold mt-1">Conduct</span>
           </button>
           <button data-welkom-click="13" id="step-pill-6" title="06. Letterhead, Stamp & Print" class="step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition">
             <i class="fa-solid fa-stamp text-sm sm:text-base"></i>
-            <span class="text-[10px] font-bold mt-1">06</span>
+            <span class="step-name font-bold mt-1">Print</span>
           </button>
         </div>
       </div>
@@ -309,11 +238,11 @@
       <section id="screen-1" class="screen-panel bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-5">
         <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg sm:text-xl font-bold text-mtbs-navy">01. Evaluator, 2026 Subjects &amp; Moderation Log</h2>
-            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Check your name. Department means the school unit you worked in. Reviewer contact means the name and work contact of the person who will confirm the draft. Leave either blank if unknown. Add a subject only if you know the semester and whether you taught, moderated or did both. Leave results to MTBS if you cannot check the records.</p>
+            <h2 class="text-lg sm:text-xl font-bold text-mtbs-navy">01. Facilitator, reviewer and subjects</h2>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Enter the facilitator’s name and department if known. The reviewer is the MTBS staff member who will check the draft. Add each subject by semester and select the role. MTBS can complete any missing results.</p>
           </div>
           <span id="saved-badge-1" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
-            <i class="fa-solid fa-circle-check mr-1"></i>Saved
+            <i class="fa-solid fa-circle-check mr-1"></i>Reviewed
           </span>
         </div>
 
@@ -336,7 +265,15 @@
           </div>
         </div>
 
-        <button type="button" data-welkom-click="6" class="bg-mtbs-navy text-white rounded-lg px-4 py-2 text-sm font-semibold">View draft</button>
+        <section class="sk-reference-status no-print" aria-label="Reference status">
+          <div>
+            <strong role="status">Draft for MTBS review</strong>
+            <p>Enter what you know. MTBS can confirm missing details and results before signing.</p>
+          </div>
+          <div class="sk-ref-actions">
+            <button type="button" data-welkom-click="6">View draft</button>
+          </div>
+        </section>
         <details id="subject-register" class="accordion-card subject-panel">
           <summary>Subject and semester records <span id="count-subject-records">0</span></summary>
           <div class="subject-panel-body">
@@ -454,7 +391,7 @@
         <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
           <span class="text-xs text-slate-400 font-medium">Step 1 of 6</span>
           <button type="button" data-welkom-click="14" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
-            <i class="fa-solid fa-eye"></i><span>Preview &amp; Save</span><i class="fa-solid fa-arrow-right"></i>
+            <i class="fa-solid fa-eye"></i><span>Review section</span><i class="fa-solid fa-arrow-right"></i>
           </button>
         </div>
       </section>
@@ -469,7 +406,7 @@
             <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Open any accordion below to select Positive, Neutral, or Constructive prompts. Glowing accordions indicate active selections.</p>
           </div>
           <span id="saved-badge-2" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
-            <i class="fa-solid fa-circle-check mr-1"></i>Saved
+            <i class="fa-solid fa-circle-check mr-1"></i>Reviewed
           </span>
         </div>
 
@@ -526,8 +463,8 @@
                   </button>
                 </li>
                 <li>
-                  <button type="button" data-welkom-click="16" data-tone="neu" data-phrase="utilized structured lecture-and-demonstration methods suited to semester examination preparation" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
-                    <i class="fa-solid fa-minus mr-2"></i>Utilized structured lecture and exam-focused delivery methods
+                  <button type="button" data-welkom-click="16" data-tone="neu" data-phrase="used structured lecture-and-demonstration methods suited to semester examination preparation" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-minus mr-2"></i>Used structured lecture and exam-focused delivery methods
                   </button>
                 </li>
                 <li>
@@ -594,7 +531,7 @@
             <i class="fa-solid fa-arrow-left"></i><span>Back</span>
           </button>
           <button type="button" data-welkom-click="20" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
-            <i class="fa-solid fa-eye"></i><span>Preview &amp; Save</span><i class="fa-solid fa-arrow-right"></i>
+            <i class="fa-solid fa-eye"></i><span>Review section</span><i class="fa-solid fa-arrow-right"></i>
           </button>
         </div>
       </section>
@@ -609,7 +546,7 @@
             <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Cycle through each 2026 subject's live artefact example below, view it inline or at its hosted URL, and evaluate the material quality.</p>
           </div>
           <span id="saved-badge-3" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
-            <i class="fa-solid fa-circle-check mr-1"></i>Saved
+            <i class="fa-solid fa-circle-check mr-1"></i>Reviewed
           </span>
         </div>
 
@@ -712,8 +649,8 @@
                   </button>
                 </li>
                 <li>
-                  <button type="button" data-welkom-click="25" data-tone="neu" data-phrase="utilized prescribed DHET past examination papers and standard marking memoranda for class revision" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
-                    <i class="fa-solid fa-minus mr-2"></i>Utilized prescribed DHET past papers and standard marking memoranda
+                  <button type="button" data-welkom-click="25" data-tone="neu" data-phrase="used prescribed DHET past examination papers and standard marking memoranda for class revision" class="chip-btn neu w-full text-left px-3.5 py-2.5 rounded-xl border border-blue-300 bg-white text-xs sm:text-sm font-medium">
+                    <i class="fa-solid fa-minus mr-2"></i>Used prescribed DHET past papers and standard marking memoranda
                   </button>
                 </li>
               </ul>
@@ -769,7 +706,7 @@
             <i class="fa-solid fa-arrow-left"></i><span>Back</span>
           </button>
           <button type="button" data-welkom-click="29" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
-            <i class="fa-solid fa-eye"></i><span>Preview &amp; Save</span><i class="fa-solid fa-arrow-right"></i>
+            <i class="fa-solid fa-eye"></i><span>Review section</span><i class="fa-solid fa-arrow-right"></i>
           </button>
         </div>
       </section>
@@ -784,7 +721,7 @@
             <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Evaluate how digital tools, interactive web resources, and modern EdTech workflows added value to classroom delivery and administration.</p>
           </div>
           <span id="saved-badge-4" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
-            <i class="fa-solid fa-circle-check mr-1"></i>Saved
+            <i class="fa-solid fa-circle-check mr-1"></i>Reviewed
           </span>
         </div>
 
@@ -796,7 +733,7 @@
           <ul class="space-y-2" id="edtech-value-options">
             <li>
               <button type="button" data-welkom-click="30" class="edtech-val-btn w-full text-left border-2 border-mtbs-navy bg-white p-3 rounded-xl text-xs sm:text-sm font-semibold text-mtbs-navy transition">
-                <i class="fa-solid fa-minus text-blue-600 mr-2"></i>[Neutral] Standard Integration — Utilized baseline institutional software and projectors
+                <i class="fa-solid fa-minus text-blue-600 mr-2"></i>[Neutral] Standard Integration — Used baseline institutional software and projectors
               </button>
             </li>
             <li>
@@ -931,7 +868,7 @@
             <i class="fa-solid fa-arrow-left"></i><span>Back</span>
           </button>
           <button type="button" data-welkom-click="40" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
-            <i class="fa-solid fa-eye"></i><span>Preview &amp; Save</span><i class="fa-solid fa-arrow-right"></i>
+            <i class="fa-solid fa-eye"></i><span>Review section</span><i class="fa-solid fa-arrow-right"></i>
           </button>
         </div>
       </section>
@@ -946,7 +883,7 @@
             <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Expand the accordions to combine Positive, Neutral, or Constructive conduct prompts, select endorsement level, and edit below.</p>
           </div>
           <span id="saved-badge-5" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
-            <i class="fa-solid fa-circle-check mr-1"></i>Saved
+            <i class="fa-solid fa-circle-check mr-1"></i>Reviewed
           </span>
         </div>
 
@@ -1045,31 +982,31 @@
         </div>
 
         <div>
-          <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">Overall Recommendation for Future Teaching Opportunities (Unbiased 5-Level Scale):</p>
+          <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">Reviewer recommendation (optional). Select again to clear your choice.</p>
           <ul class="space-y-2" id="endorsement-options">
             <li>
               <button type="button" data-welkom-click="45" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition" aria-pressed="false">
-                <span class="text-xs sm:text-sm font-extrabold text-mtbs-navy"><i class="fa-solid fa-minus text-blue-600 mr-2"></i>[Neutral Default] Factual Service Confirmation — Confirm tenure and duties without specific endorsement</span>
+                <span class="text-xs sm:text-sm font-extrabold text-mtbs-navy"><i class="fa-solid fa-minus text-blue-600 mr-2"></i>Confirm service and duties only</span>
               </button>
             </li>
             <li>
               <button type="button" data-welkom-click="46" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition" aria-pressed="false">
-                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-triangle-exclamation text-amber-600 mr-2"></i>[Constructive] Conditional Endorsement — Recommend with noted development areas &amp; supervision</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-triangle-exclamation text-amber-600 mr-2"></i>Recommend with supervision and development support</span>
               </button>
             </li>
             <li>
               <button type="button" data-welkom-click="47" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition" aria-pressed="false">
-                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-circle-xmark text-rose-600 mr-2"></i>[Negative / Critical] Not Recommended — Do not recommend for re-appointment at this stage</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-circle-xmark text-rose-600 mr-2"></i>Do not recommend reappointment at this stage</span>
               </button>
             </li>
             <li>
               <button type="button" data-welkom-click="48" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition" aria-pressed="false">
-                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-thumbs-up text-mtbs-blue mr-2"></i>[Positive] Strong Endorsement — Strongly recommend for future teaching roles</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-thumbs-up text-mtbs-blue mr-2"></i>Strongly recommend for future teaching roles</span>
               </button>
             </li>
             <li>
               <button type="button" data-welkom-click="49" class="endorse-btn w-full border border-slate-200 hover:bg-slate-50 p-3 rounded-xl text-left transition" aria-pressed="false">
-                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-award text-amber-500 mr-2"></i>[Positive] Highest Endorsement — Enthusiastically recommend without reservation</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-800"><i class="fa-solid fa-award text-amber-500 mr-2"></i>Recommend without reservation</span>
               </button>
             </li>
           </ul>
@@ -1094,7 +1031,7 @@
             <i class="fa-solid fa-arrow-left"></i><span>Back</span>
           </button>
           <button type="button" data-welkom-click="51" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
-            <i class="fa-solid fa-eye"></i><span>Preview &amp; Save</span><i class="fa-solid fa-arrow-right"></i>
+            <i class="fa-solid fa-eye"></i><span>Review section</span><i class="fa-solid fa-arrow-right"></i>
           </button>
         </div>
       </section>
@@ -1105,21 +1042,21 @@
       <section id="screen-6" class="screen-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-5">
         <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg sm:text-xl font-bold text-mtbs-navy">06. Official Letterhead, College / School Stamp &amp; Printing</h2>
-            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Upload the official Multitech Business School letterhead, preview the complete reference letter, stamp with the College / School stamp, sign, and print.</p>
+            <h2 class="text-lg sm:text-xl font-bold text-mtbs-navy">06. Letterhead, stamp and printing</h2>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">Preview and print the draft. An authorised MTBS reviewer can add the school letterhead and sign the checked reference.</p>
           </div>
           <span id="saved-badge-6" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
-            <i class="fa-solid fa-circle-check mr-1"></i>Final Letter Confirmed
+            <i class="fa-solid fa-circle-check mr-1"></i>Draft reviewed
           </span>
         </div>
 
-        <!-- Printing Reimbursement Note -->
+        <!-- MTBS sign-off -->
         <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
           <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
             <i class="fa-solid fa-print text-lg"></i>
           </div>
           <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-emerald-950">Printing Cost Covered &amp; Official Stamp Request</h3>
+            <h3 class="text-sm sm:text-base font-extrabold text-emerald-950">Before signing</h3>
             <p class="text-xs sm:text-sm text-emerald-900 mt-1 leading-relaxed">
               Please feel free to print the completed reference letter directly on campus—<strong>I will gladly cover 100% of the printing costs</strong>. Once printed, kindly apply the official <strong>College / School Stamp</strong> and your physical signature in the designated block at the bottom of the letter to certify its validity and authenticity.
             </p>
@@ -1130,9 +1067,9 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="border-2 border-dashed border-slate-300 hover:border-mtbs-navy rounded-2xl p-4 bg-slate-50/60 transition">
             <label class="block text-xs font-bold uppercase tracking-wider text-mtbs-navy mb-1.5">
-              <i class="fa-solid fa-cloud-arrow-up mr-1.5 text-amber-600"></i> Upload Official MTBS Letterhead
+              <i class="fa-solid fa-cloud-arrow-up mr-1.5 text-amber-600"></i> Add MTBS letterhead
             </label>
-            <p class="text-xs text-slate-600 mb-3 leading-relaxed">Upload a PNG, JPG, or WEBP header of the Multitech Business School letterhead to place it at the top of the printable letter.</p>
+            <p class="text-xs text-slate-600 mb-3 leading-relaxed">Upload a PNG, JPG, or WEBP header of the Multi Tech Business School letterhead to place it at the top of the printable letter.</p>
             <input type="file" id="letterhead-upload" accept="image/*" data-welkom-change="1" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-mtbs-navy file:text-white hover:file:bg-mtbs-blue cursor-pointer" />
             <div id="upload-status" class="text-xs text-emerald-700 font-semibold mt-2 hidden">
               <i class="fa-solid fa-circle-check mr-1"></i> Custom MTBS letterhead applied!
@@ -1147,7 +1084,7 @@
               <p class="text-xs text-slate-600 leading-relaxed">Includes a dedicated framed space for the physical <strong>College / School Stamp</strong> and wet-ink signature.</p>
             </div>
             <div class="flex items-center justify-between pt-3 mt-3 border-t border-slate-200">
-              <span class="text-xs font-semibold text-slate-700">Show Official Stamp Box on Letter</span>
+              <span class="text-xs font-semibold text-slate-700">Leave space for the school stamp</span>
               <input type="checkbox" id="toggle-stamp-box" checked data-welkom-change="2" class="w-4 h-4 accent-mtbs-navy rounded cursor-pointer" />
             </div>
           </div>
@@ -1161,10 +1098,10 @@
 
           <div class="flex flex-wrap items-center gap-2.5">
             <button type="button" data-welkom-click="52" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
-              <i class="fa-solid fa-eye"></i><span>Preview &amp; Confirm Full Letter</span>
+              <i class="fa-solid fa-eye"></i><span>Review full draft</span>
             </button>
             <button type="button" data-welkom-click="53" class="bg-amber-500 hover:bg-amber-600 text-mtbs-navy text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
-              <i class="fa-solid fa-print"></i><span>Print Letter</span>
+              <i class="fa-solid fa-print"></i><span>Print draft</span>
             </button>
           </div>
         </div>
@@ -1185,7 +1122,7 @@
 
         <!-- Uploaded Letterhead Image OR Default MTBS Banner -->
         <div id="letterhead-image-container" class="hidden w-full border-b-2 border-mtbs-navy pb-4">
-          <img id="letterhead-preview-img" src="" alt="Multitech Business School Official Letterhead" class="w-full max-h-44 object-contain mx-auto" />
+          <img id="letterhead-preview-img" src="" alt="Multi Tech Business School Official Letterhead" class="w-full max-h-44 object-contain mx-auto" />
         </div>
 
         <div id="default-letterhead-header" class="border-b-2 border-mtbs-navy pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1194,8 +1131,8 @@
               MTBS
             </div>
             <div>
-              <h2 class="text-xl font-extrabold text-mtbs-navy uppercase tracking-wide">Multitech Business School</h2>
-              <p class="text-xs text-slate-600 font-medium">Welkom Campus • Free State, South Africa • DHET / TVET Accredited Institution</p>
+              <h2 class="text-xl font-extrabold text-mtbs-navy uppercase tracking-wide">Multi Tech Business School</h2>
+              <p class="text-xs text-slate-600 font-medium">Welkom Campus • Free State, South Africa</p>
               <p class="no-print text-[11px] text-slate-400 italic mt-0.5">(Upload official letterhead image in Screen 06 to replace this default header)</p>
             </div>
           </div>
@@ -1255,27 +1192,27 @@
           </div>
 
           <p class="pt-2">
-            Please do not hesitate to contact the undersigned at Multitech Business School (Welkom) should you require any further verification regarding their 2026 tenure and academic contributions.
+            Please do not hesitate to contact the undersigned at Multi Tech Business School (Welkom) should you require any further verification regarding their 2026 tenure and academic contributions.
           </p>
         </div>
 
-        <!-- Signature & Official College / School Stamp Footer -->
+        <!-- Signature & School stamp Footer -->
         <div class="letter-signoff pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
           <div class="space-y-2">
             <div class="letter-signature-line h-14 border-b border-slate-400 w-64 flex items-end pb-1 text-xs text-slate-400 italic">
               (Authorized Physical Signature)
             </div>
-            <div class="text-sm font-bold text-slate-900" id="letter-evaluator-name">[Evaluator Name &amp; Title]</div>
-            <div class="text-xs text-slate-600">Multitech Business School — Welkom Campus</div>
-            <div class="text-xs text-slate-600" id="letter-evaluator-contact">[Evaluator Email / Phone]</div>
+            <div class="text-sm font-bold text-slate-900" id="letter-evaluator-name">[Reviewer name and role]</div>
+            <div class="text-xs text-slate-600">Multi Tech Business School — Welkom Campus</div>
+            <div class="text-xs text-slate-600" id="letter-evaluator-contact">[Reviewer email or phone]</div>
           </div>
 
-          <!-- Official College / School Stamp Box -->
+          <!-- School stamp Box -->
           <div id="cottage-stamp-box" class="flex sm:justify-end">
             <div class="w-56 h-32 border-2 border-dashed border-mtbs-navy/60 rounded-2xl bg-slate-50/70 flex flex-col items-center justify-center text-center p-3">
               <i class="fa-solid fa-stamp text-mtbs-navy/40 text-2xl mb-1"></i>
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-mtbs-navy">Official College / School Stamp</span>
-              <span class="text-[10px] text-slate-500 mt-0.5">Affix official stamp here to certify validity &amp; authenticity</span>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-mtbs-navy">School stamp</span>
+              <span class="text-[10px] text-slate-500 mt-0.5">For MTBS use</span>
             </div>
           </div>
         </div>
@@ -1294,7 +1231,7 @@
             <p class="text-xs sm:text-sm text-slate-600 mt-1">Browse all subject-specific teaching artefacts, open their live hosted URLs, or evaluate them on Screen 03.</p>
           </div>
           <button data-welkom-click="54" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition">
-            <i class="fa-solid fa-pen-to-square mr-1.5"></i>Go to Screen 03 Evaluator
+            <i class="fa-solid fa-pen-to-square mr-1.5"></i>Review teaching materials
           </button>
         </div>
 
@@ -1313,10 +1250,10 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button data-welkom-click="55" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition">
-            <i class="fa-solid fa-upload mr-1.5"></i>Upload Letterhead
+            <i class="fa-solid fa-upload mr-1.5"></i>Add letterhead
           </button>
           <button data-welkom-click="53" class="bg-amber-500 hover:bg-amber-600 text-mtbs-navy text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow transition">
-            <i class="fa-solid fa-print mr-1.5"></i>Print Letter
+            <i class="fa-solid fa-print mr-1.5"></i>Print draft
           </button>
         </div>
       </div>

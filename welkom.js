@@ -117,7 +117,6 @@
     let currentArtefactIndex = 0;
     let selectedEdtechValueText = "";
     let selectedEndorsementText = "";
-    let isCompleted = false;
     let pendingPreviewSection = null;
     let pendingNextStep = null;
 
@@ -294,7 +293,7 @@
 
       if (section === "delivery") {
         if (pos.length > 0) {
-          sentences.push(`Throughout their 2026 lecturing and facilitation duties at Multitech Business School, ${candidate} ${joinPhrasesNaturally(pos)}.`);
+          sentences.push(`Throughout their 2026 lecturing and facilitation duties at Multi Tech Business School, ${candidate} ${joinPhrasesNaturally(pos)}.`);
         }
         if (neu.length > 0) {
           sentences.push(`In day-to-day classroom operations, they ${joinPhrasesNaturally(neu)}.`);
@@ -402,44 +401,44 @@
             </div>
           </div>
         `;
-        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 1`;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Use in draft`;
       } else if (sectionNum === 2) {
         titleEl.textContent = "Preview: Screen 2 — Instructional Delivery & Facilitation";
         const text = document.getElementById("text-delivery").value.trim() || "(No text entered yet)";
         bodyEl.innerHTML = `
           <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy">1. Instructional Delivery &amp; Classroom Facilitation</h4>
-          <p class="bg-white p-4 rounded-xl border border-slate-200">${text}</p>
+          <p class="bg-white p-4 rounded-xl border border-slate-200">${escapeWelkomText(text)}</p>
         `;
-        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 2`;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Use in draft`;
       } else if (sectionNum === 3) {
         titleEl.textContent = "Preview: Screen 3 — Curriculum Artefacts & Teaching Material Quality";
         const text = document.getElementById("text-materials").value.trim() || "(No text entered yet)";
         bodyEl.innerHTML = `
           <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy">2. Curriculum Artefacts &amp; Teaching Material Quality</h4>
-          <p class="bg-white p-4 rounded-xl border border-slate-200">${text}</p>
+          <p class="bg-white p-4 rounded-xl border border-slate-200">${escapeWelkomText(text)}</p>
         `;
-        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 3`;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Use in draft`;
       } else if (sectionNum === 4) {
         titleEl.textContent = "Preview: Screen 4 — Educational Technology & Digital Tool Integration";
         const text = document.getElementById("text-edtech").value.trim() || "(No text entered yet)";
         bodyEl.innerHTML = `
           <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy">3. Educational Technology &amp; Digital Tool Integration</h4>
-          <p class="bg-white p-4 rounded-xl border border-slate-200">${text}</p>
+          <p class="bg-white p-4 rounded-xl border border-slate-200">${escapeWelkomText(text)}</p>
         `;
-        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 4`;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Use in draft`;
       } else if (sectionNum === 5) {
         titleEl.textContent = "Preview: Screen 5 — Professional Conduct & Overall Endorsement";
-        const text = document.getElementById("text-conduct").value.trim() || "(No text entered yet)";
+        const text = [document.getElementById("text-conduct").value.trim(), document.getElementById("letter-endorsement").textContent].filter(Boolean).join(" ");
         bodyEl.innerHTML = `
           <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy">4. Professional Conduct &amp; Overall Endorsement</h4>
-          <p class="bg-white p-4 rounded-xl border border-slate-200">${text}</p>
+          <p class="bg-white p-4 rounded-xl border border-slate-200">${escapeWelkomText(text)}</p>
         `;
-        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 5`;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Use in draft`;
       } else if (sectionNum === 6) {
-        titleEl.textContent = "Full Reference Letter Preview — Final Confirmation";
+        titleEl.textContent = "Review the full draft";
         const fullLetterClone = document.getElementById("printable-letter-area").innerHTML;
         bodyEl.innerHTML = `<div class="bg-white p-4 rounded-xl border border-slate-200 text-xs space-y-3">${fullLetterClone}</div>`;
-        confirmBtn.innerHTML = `<i class="fa-solid fa-circle-check"></i> Confirm Full Letter &amp; Stop Reminders`;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-circle-check"></i> Finish reviewing draft`;
       }
 
       document.getElementById("section-preview-modal").classList.remove("hidden");
@@ -459,7 +458,7 @@
       if (pendingPreviewSection === 6) {
         markEvaluationComplete();
       } else {
-        showToast(`Screen ${pendingPreviewSection} confirmed and saved to your reference letter!`, "success");
+        showToast(`Step ${pendingPreviewSection} added to this draft.`, "success");
         if (pendingNextStep) {
           goToStep(pendingNextStep);
         }
@@ -477,7 +476,7 @@
         document.getElementById("letterhead-image-container").classList.remove("hidden");
         document.getElementById("default-letterhead-header").classList.add("hidden");
         document.getElementById("upload-status").classList.remove("hidden");
-        showToast("Official MTBS letterhead uploaded and applied to the printable reference letter!", "success");
+        showToast("Letterhead added to the draft on this device.", "success");
       };
       reader.readAsDataURL(file);
     }
@@ -486,8 +485,8 @@
     function updateLiveLetter() {
       const candidate = document.getElementById("candidate-name").value.trim() || "2026 MTBS Facilitator / Lecturer";
       const dept = document.getElementById("candidate-dept").value.trim() || "";
-      const evalName = document.getElementById("evaluator-name").value.trim() || "[Evaluator Name & Title]";
-      const evalContact = document.getElementById("evaluator-contact").value.trim() || "[Evaluator Email / Phone]";
+      const evalName = document.getElementById("evaluator-name").value.trim() || "[Reviewer name and role]";
+      const evalContact = document.getElementById("evaluator-contact").value.trim() || "[Reviewer email or phone]";
 
       const records = subjectRegister.read();
       const displaySubject = record => record.subject + " (" + welkomSemester(record) + ")";
@@ -499,7 +498,7 @@
       document.getElementById("letter-evaluator-contact").textContent = evalContact;
       const departmentNote = dept ? " Department supplied for confirmation: " + dept + "." : "";
       document.getElementById("letter-intro-para").textContent =
-        "Draft reference for " + candidate + " at Multitech Business School (Welkom Campus). MTBS should confirm employment dates, assigned duties and any results before signing." + departmentNote;
+        "Draft reference for " + candidate + " at Multi Tech Business School (Welkom Campus). MTBS should confirm employment dates, assigned duties and any results before signing." + departmentNote;
       document.getElementById("letter-subjects-taught").textContent =
         taughtSubjects.length > 0 ? taughtSubjects.join(" • ") : "No facilitated subjects recorded";
 
@@ -527,60 +526,8 @@
       document.getElementById("cottage-stamp-box").classList.toggle("hidden", !showStamp);
     }
 
-    // Reminder Modal & Desktop Notification Simulation
-    function updateSimulatedDay() {
-      if (isCompleted) return;
-      const val = document.getElementById("sim-day-select").value;
-      const statusText = document.getElementById("window-status-text");
-      const badge = document.getElementById("modal-day-badge");
-
-      if (val === "sunday") {
-        statusText.textContent = "Sunday — Automated 09:00 AM Notifications Paused";
-        badge.textContent = "Sunday (Paused)";
-      } else {
-        const day = parseInt(val, 10);
-        const left = 7 - day;
-        if (day < 4) {
-          statusText.textContent = `Active (Day ${day} of 7 — ${left} Days Left • Quiet Period)`;
-        } else if (day < 7) {
-          statusText.textContent = `Active (Day ${day} of 7 — ${left} Days Left • 09:00 AM Alert Active)`;
-        } else {
-          statusText.textContent = "Final Day (Day 7 of 7 — Closes Tonight • 09:00 AM Alert Active)";
-        }
-        badge.textContent = `Day ${day} of 7`;
-      }
-    }
-
-    function openReminderModal() {
-      document.getElementById("reminder-modal").classList.remove("hidden");
-    }
-
-    function closeReminderModal() {
-      document.getElementById("reminder-modal").classList.add("hidden");
-    }
-
-    function triggerDesktopPushDemo() {
-      showToast("Simulated 09:00 AM Desktop Alert: 'MTBS 2026 Facilitator Reference Log pending completion.'", "info");
-      if ("Notification" in window && Notification.permission === "granted") {
-        new Notification("Multitech Business School (Welkom)", {
-          body: "09:00 AM Reminder: Please complete the 2026 Facilitator Reference Log (printing costs covered)."
-        });
-      } else if ("Notification" in window && Notification.permission !== "denied") {
-        Notification.requestPermission().then(perm => {
-          if (perm === "granted") {
-            new Notification("Multitech Business School (Welkom)", {
-              body: "09:00 AM Reminder: Please complete the 2026 Facilitator Reference Log."
-            });
-          }
-        });
-      }
-    }
-
     function markEvaluationComplete() {
-      isCompleted = true;
-      document.getElementById("window-status-text").innerHTML =
-        "<span class='text-emerald-300 font-bold'>Completed &amp; Confirmed — Automated 09:00 AM Reminders Stopped</span>";
-      showToast("Reference letter confirmed! Automated 09:00 AM reminders are now stopped. Ready to print and stamp.", "success");
+      showToast("Draft reviewed. MTBS can now check the details before signing.", "success");
     }
 
     // Populate Full Artefacts Tab (All 9 Subject Artefacts with 1 bullet per line)
@@ -663,12 +610,9 @@ document.querySelectorAll("[data-welkom-click]").forEach(control => {
     switch (this.getAttribute("data-welkom-click")) {
       case "0": closeSectionPreview(); break;
       case "1": confirmAndSaveSection(); break;
-      case "2": closeReminderModal(); break;
-      case "3": triggerDesktopPushDemo(); break;
       case "4": switchMainTab('portal'); break;
       case "5": switchMainTab('artefacts'); break;
       case "6": switchMainTab('letter'); break;
-      case "7": openReminderModal(); break;
       case "8": goToStep(1); break;
       case "9": goToStep(2); break;
       case "10": goToStep(3); break;
@@ -691,7 +635,7 @@ document.querySelectorAll("[data-welkom-click]").forEach(control => {
       case "27": toggleAccordion('acc-materials-neg-body', 'acc-materials-neg-icon'); break;
       case "28": regenerateNarrative('materials'); break;
       case "29": openSectionPreview(3, 4); break;
-      case "30": selectEdtechValue(this, 'utilized standard institutional computing software and digital projectors as required for module delivery'); break;
+      case "30": selectEdtechValue(this, 'used standard institutional computing software and digital projectors as required for module delivery'); break;
       case "31": selectEdtechValue(this, 'effectively leveraged practical digital tools and interactive demonstrations to reinforce core syllabus outcomes'); break;
       case "32": selectEdtechValue(this, 'demonstrated forward-thinking EdTech leadership that significantly modernized lesson delivery, student engagement, and digital readiness'); break;
       case "33": selectEdtechValue(this, 'made limited use of digital tools beyond basic projection and required support to maintain digital class records'); break;
@@ -724,7 +668,6 @@ document.querySelectorAll("[data-welkom-click]").forEach(control => {
 document.querySelectorAll("[data-welkom-change]").forEach(control => {
   control.addEventListener("change", function (event) {
     switch (this.getAttribute("data-welkom-change")) {
-      case "0": updateSimulatedDay(); break;
       case "1": handleLetterheadUpload(event); break;
       case "2": updateLiveLetter(); break;
     }
