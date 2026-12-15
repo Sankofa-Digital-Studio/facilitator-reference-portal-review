@@ -1,0 +1,740 @@
+// Subject-Mapped Artefacts Cycler Data (Cycles through 2026 subjects with hosted URLs & inline previews)
+    const SUBJECT_ARTEFACTS = [
+      {
+        subject: "Entrepreneurship & Business Management N6 (Semester 1 & 2)",
+        title: "Strategic Business Plan & SMME Case Study Canvas",
+        url: "https://mtbs-welkom-2026.github.io/ebm-n6-business-plan-canvas",
+        purpose: "Guide N6 students through compiling bankable business plans, SWOT matrices, and operational budgets aligned with South African SMME realities.",
+        audience: "EBM N6 Semester 1 & Semester 2 diploma candidates at MTBS Welkom.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Module Focus:</strong> Strategic Management, Franchising, and Financial Projections.</li>
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Interactive Feature:</strong> Live mark-allocation checklist mapped directly to DHET N6 National Examination rubrics.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "Entrepreneurship & Business Management N5 (Calculations — Sem 1 & 2)",
+        title: "Interactive Break-Even, Mark-Up & Cash Budget Calculator Guide",
+        url: "https://mtbs-welkom-2026.github.io/ebm-n5-calculations-lab",
+        purpose: "Demystify N5 financial calculations (break-even units, gross profit percentages, and cash flow statements) using step-by-step worked formulas.",
+        audience: "EBM N5 students needing structured numerical confidence for Semester 1 and 2 exams.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Formula Scaffolding:</strong> Breaks every multi-mark calculation into 4 repeatable steps so students earn method marks even on complex scenarios.</li>
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Self-Check Mode:</strong> Instant answer verification for past-paper calculation drills.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "Financial Accounting N4 (Semester 1)",
+        title: "Subsidiary Journals, General Ledger & Trial Balance Visualizer",
+        url: "https://mtbs-welkom-2026.github.io/fin-accounting-n4-ledger",
+        purpose: "Help first-semester accounting students trace source documents into CRJ/CPJ journals and post accurately to the General Ledger.",
+        audience: "Financial Accounting N4 Semester 1 cohort.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Double-Entry Traceability:</strong> Color-coded debit/credit mapping for VAT, Bank Reconciliation, and Debtors/Creditors control accounts.</li>
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Exam Readiness:</strong> Includes timed 45-minute Trial Balance balancing exercises.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "Computer Practice N5 & N6 (Semester 1 & 2)",
+        title: "Advanced Spreadsheet Formulas, Mail Merge & Database Lab Pack",
+        url: "https://mtbs-welkom-2026.github.io/computer-practice-n5-n6",
+        purpose: "Prepare N5 and N6 students for practical computer examinations covering nested IF/VLOOKUP functions, mail merge, and MS Access queries.",
+        audience: "Computer Practice N5 & N6 practical lab students.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Practical Accuracy:</strong> Step-by-step keyboard shortcut sheets and print-layout verification checklists to prevent formatting mark loss.</li>
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Timed Simulations:</strong> Mirrors exact DHET practical exam timing and file-naming rules.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "Bookkeeping Course (Semester 1)",
+        title: "Foundational Bookkeeping Cycle & Source Document Workbook",
+        url: "https://mtbs-welkom-2026.github.io/bookkeeping-sem1-workbook",
+        purpose: "Build rock-solid foundational bookkeeping literacy from cash slips and invoices to petty cash and monthly bank reconciliations.",
+        audience: "Semester 1 Occupational Bookkeeping students.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Real-World Documents:</strong> Uses realistic South African tax invoices and bank statements for hands-on ledger entry practice.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "Office Practice N4 (Semester 2)",
+        title: "Modern Office Administration, Reception & Filing Simulation",
+        url: "https://mtbs-welkom-2026.github.io/office-practice-n4-sim",
+        purpose: "Equip Semester 2 learners with practical administrative workflows, business correspondence standards, and records management systems.",
+        audience: "Office Practice N4 Semester 2 students.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Workplace Readiness:</strong> Covers alphabetical/numerical filing protocols, petty cash vouchers, and professional telephone etiquette.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "CompTIA A+ (Core 1 & Core 2 Hardware/Software)",
+        title: "PC Hardware Diagnostics & Troubleshooting Lab Guide",
+        url: "https://mtbs-welkom-2026.github.io/comptia-aplus-labs",
+        purpose: "Provide structured hardware assembly, BIOS/UEFI configuration, OS troubleshooting, and security command-line labs.",
+        audience: "ICT technical support students preparing for CompTIA A+ certification.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Hands-On Diagnostics:</strong> Fault-tree troubleshooting scenarios covering POST beep codes, storage partitioning, and Windows CLI tools.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "Cisco Networking Essentials",
+        title: "IPv4 Subnetting & Packet Tracer Topology Workbook",
+        url: "https://mtbs-welkom-2026.github.io/cisco-networking-essentials",
+        purpose: "Simplify OSI model layers, IPv4/IPv6 addressing, router/switch configuration, and SOHO wireless security.",
+        audience: "Cisco Networking Essentials cohorts at MTBS Welkom.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Visual Subnetting:</strong> Binary-to-decimal subnetting cheat sheets paired with guided Cisco Packet Tracer topology labs.</li>
+          </ul>
+        `
+      },
+      {
+        subject: "Introduction to JavaScript",
+        title: "Interactive DOM Manipulation & Logic Sandbox",
+        url: "https://mtbs-welkom-2026.github.io/intro-javascript-sandbox",
+        purpose: "Introduce programming fundamentals—variables, functions, arrays, events, and DOM updates—through live browser mini-projects.",
+        audience: "Beginner web/software development students.",
+        inlineHtml: `
+          <ul class="space-y-1.5 text-slate-700">
+            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Project-Based Learning:</strong> Students build an interactive grade calculator and task tracker while mastering clean ES6 syntax.</li>
+          </ul>
+        `
+      }
+    ];
+
+    let currentArtefactIndex = 0;
+    let selectedEdtechValueText = "";
+    let selectedEndorsementText = "";
+    let isCompleted = false;
+    let pendingPreviewSection = null;
+    let pendingNextStep = null;
+
+    const subjectRegister = createWelkomSubjectRegister(() => {
+      document.getElementById("saved-badge-1").classList.add("hidden");
+      updateLiveLetter();
+    });
+
+    // Show non-blocking message box (never uses alert())
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = type === "success"
+        ? "bg-emerald-900 text-white border-emerald-500"
+        : "bg-mtbs-navy text-white border-amber-400";
+      toast.className = `pointer-events-auto ${colors} border-l-4 px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300`;
+      const notice = document.createElement("span");
+      notice.textContent = message;
+      const dismiss = document.createElement("button");
+      dismiss.type = "button";
+      dismiss.className = "text-white/70 hover:text-white";
+      dismiss.setAttribute("aria-label", "Dismiss message");
+      dismiss.textContent = "×";
+      dismiss.addEventListener("click", () => toast.remove());
+      toast.append(notice, dismiss);
+      container.appendChild(toast);
+      setTimeout(() => { if (toast.parentElement) toast.remove(); }, 5000);
+    }
+
+    // Accordion Toggle & Dynamic Glow Effect When Populated
+    function toggleAccordion(bodyId, iconId) {
+      const body = document.getElementById(bodyId);
+      const icon = document.getElementById(iconId);
+      const isHidden = body.classList.contains("hidden");
+      body.classList.toggle("hidden", !isHidden);
+      icon.style.transform = isHidden ? "rotate(180deg)" : "rotate(0deg)";
+    }
+
+    function refreshAccordionGlows() {
+      // Chip Accordions across Screens 2, 3, 4, 5
+      const groups = [
+        { section: "delivery", tone: "pos", glowClass: "has-data-emerald" },
+        { section: "delivery", tone: "neu", glowClass: "has-data-blue" },
+        { section: "delivery", tone: "neg", glowClass: "has-data" },
+        { section: "materials", tone: "pos", glowClass: "has-data-emerald" },
+        { section: "materials", tone: "neu", glowClass: "has-data-blue" },
+        { section: "materials", tone: "neg", glowClass: "has-data" },
+        { section: "edtech", tone: "pos", glowClass: "has-data-emerald" },
+        { section: "edtech", tone: "neu", glowClass: "has-data-blue" },
+        { section: "edtech", tone: "neg", glowClass: "has-data" },
+        { section: "conduct", tone: "pos", glowClass: "has-data-emerald" },
+        { section: "conduct", tone: "neu", glowClass: "has-data-blue" },
+        { section: "conduct", tone: "neg", glowClass: "has-data" }
+      ];
+
+      groups.forEach(g => {
+        const count = document.querySelectorAll(`#${g.section}-${g.tone}-chips .chip-btn.selected`).length;
+        const countEl = document.getElementById(`count-${g.section}-${g.tone}`);
+        const cardEl = document.getElementById(`acc-${g.section}-${g.tone}`);
+        if (countEl) countEl.textContent = count;
+        if (cardEl) cardEl.classList.toggle(g.glowClass, count > 0);
+      });
+    }
+
+    // Subject Artefact Cycler Logic
+    // Hosted artefact URLs are not live yet. Keep false until every SUBJECT_ARTEFACTS[].url resolves (HTTP 200).
+    const ARTEFACTS_PUBLISHED = false;
+    const ARTEFACT_UNPUBLISHED_NOTE = "Hosted copy available on request";
+    function renderCurrentArtefact() {
+      const item = SUBJECT_ARTEFACTS[currentArtefactIndex];
+      document.getElementById("artefact-counter-badge").textContent = `Subject ${currentArtefactIndex + 1} of ${SUBJECT_ARTEFACTS.length}`;
+      document.getElementById("cycler-subject-title").textContent = item.subject;
+      document.getElementById("cycler-artefact-name").textContent = item.title;
+      document.getElementById("cycler-purpose").innerHTML = `<strong>Purpose:</strong> ${item.purpose}`;
+      document.getElementById("cycler-audience").innerHTML = `<strong>Intended Audience:</strong> ${item.audience}`;
+      const extBtn = document.getElementById("btn-external-url");
+      if (ARTEFACTS_PUBLISHED) {
+        document.getElementById("cycler-url-display").textContent = item.url;
+        extBtn.href = item.url;
+        extBtn.classList.remove("hidden");
+      } else {
+        document.getElementById("cycler-url-display").textContent = ARTEFACT_UNPUBLISHED_NOTE;
+        extBtn.removeAttribute("href");
+        extBtn.classList.add("hidden");
+      }
+      document.getElementById("inline-artefact-body").innerHTML = item.inlineHtml;
+    }
+
+    function cycleArtefact(delta) {
+      currentArtefactIndex = (currentArtefactIndex + delta + SUBJECT_ARTEFACTS.length) % SUBJECT_ARTEFACTS.length;
+      renderCurrentArtefact();
+    }
+
+    function toggleInlineArtefactViewer() {
+      const box = document.getElementById("inline-artefact-container");
+      box.classList.toggle("hidden");
+    }
+
+    // Switch Top Navigation Views
+    function switchMainTab(tab) {
+      document.getElementById("view-portal").classList.toggle("hidden", tab !== "portal");
+      document.getElementById("view-artefacts").classList.toggle("hidden", tab !== "artefacts");
+      document.getElementById("view-letter").classList.toggle("hidden", tab !== "letter");
+
+      ["portal", "artefacts", "letter"].forEach(t => {
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 text-mtbs-navy transition";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-200 hover:text-white transition";
+        }
+      });
+
+      if (tab === "letter") {
+        const letterEl = document.getElementById("printable-letter-area");
+        document.getElementById("view-letter").appendChild(letterEl);
+      } else if (tab === "portal") {
+        const letterEl = document.getElementById("printable-letter-area");
+        document.getElementById("view-portal").appendChild(letterEl);
+      }
+    }
+
+    // Navigate Multi-Screen Form (6 Screens with Compact Icon Stepper)
+    function goToStep(stepNumber) {
+      document.querySelectorAll(".screen-panel").forEach((el, idx) => {
+        el.classList.toggle("hidden", idx + 1 !== stepNumber);
+      });
+
+      for (let i = 1; i <= 6; i++) {
+        const pill = document.getElementById(`step-pill-${i}`);
+        if (i === stepNumber) {
+          pill.className = "step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border-2 border-mtbs-navy bg-blue-50/80 text-mtbs-navy transition";
+        } else if (i < stepNumber) {
+          pill.className = "step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-emerald-300 bg-emerald-50/60 text-emerald-800 transition";
+        } else {
+          pill.className = "step-pill flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 transition";
+        }
+      }
+
+      const pct = Math.round((stepNumber / 6) * 100);
+      document.getElementById("progress-label").textContent = `Screen ${stepNumber} of 6`;
+      document.getElementById("progress-percent").textContent = `${pct}%`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Toggle Click-Chips (Positive, Neutral, Negative) and Auto-Build Rich Narrative
+    function toggleChip(btn, category) {
+      btn.classList.toggle("selected");
+      refreshAccordionGlows();
+      regenerateNarrative(category);
+    }
+
+    function getSelectedPhrasesByTone(prefix, tone) {
+      return Array.from(document.querySelectorAll(`#${prefix}-${tone}-chips .chip-btn.selected`))
+        .map(btn => btn.getAttribute("data-phrase"));
+    }
+
+    function joinPhrasesNaturally(phrases) {
+      if (phrases.length === 0) return "";
+      if (phrases.length === 1) return phrases[0];
+      if (phrases.length === 2) return `${phrases[0]} and ${phrases[1]}`;
+      return `${phrases.slice(0, -1).join(", ")}, and ${phrases[phrases.length - 1]}`;
+    }
+
+    // Regenerate Smart Textarea Pretext combining Positive, Neutral & Constructive/Negative selections
+    function regenerateNarrative(section) {
+      const candidate = document.getElementById("candidate-name").value.trim() || "the candidate";
+      const pos = getSelectedPhrasesByTone(section, "pos");
+      const neu = getSelectedPhrasesByTone(section, "neu");
+      const neg = getSelectedPhrasesByTone(section, "neg");
+
+      let sentences = [];
+
+      if (section === "delivery") {
+        if (pos.length > 0) {
+          sentences.push(`Throughout their 2026 lecturing and facilitation duties at Multitech Business School, ${candidate} ${joinPhrasesNaturally(pos)}.`);
+        }
+        if (neu.length > 0) {
+          sentences.push(`In day-to-day classroom operations, they ${joinPhrasesNaturally(neu)}.`);
+        }
+        if (neg.length > 0) {
+          sentences.push(`From a constructive development perspective, they ${joinPhrasesNaturally(neg)}.`);
+        }
+        document.getElementById("text-delivery").value = sentences.join(" ");
+      }
+
+      if (section === "materials") {
+        if (pos.length > 0) {
+          sentences.push(`Upon reviewing their 2026 teaching portfolio and subject artefacts, ${candidate} ${joinPhrasesNaturally(pos)}.`);
+        }
+        if (neu.length > 0) {
+          sentences.push(`In terms of format and delivery, they ${joinPhrasesNaturally(neu)}.`);
+        }
+        if (neg.length > 0) {
+          sentences.push(`As an area for further enhancement, they ${joinPhrasesNaturally(neg)}.`);
+        }
+        document.getElementById("text-materials").value = sentences.join(" ");
+      }
+
+      if (section === "edtech") {
+        if (selectedEdtechValueText) sentences.push(`Regarding educational technology and digital tool adoption, ${candidate} ${selectedEdtechValueText}.`);
+        if (pos.length > 0) {
+          sentences.push(`Specifically, they ${joinPhrasesNaturally(pos)}.`);
+        }
+        if (neu.length > 0) {
+          sentences.push(`Operationally, they ${joinPhrasesNaturally(neu)}.`);
+        }
+        if (neg.length > 0) {
+          sentences.push(`Looking ahead, they ${joinPhrasesNaturally(neg)}.`);
+        }
+        document.getElementById("text-edtech").value = sentences.join(" ");
+      }
+
+      if (section === "conduct") {
+        if (pos.length > 0) {
+          sentences.push(`From an institutional and administrative standpoint, ${candidate} ${joinPhrasesNaturally(pos)}.`);
+        }
+        if (neu.length > 0) {
+          sentences.push(`In routine departmental duties, they ${joinPhrasesNaturally(neu)}.`);
+        }
+        if (neg.length > 0) {
+          sentences.push(`Constructively, they ${joinPhrasesNaturally(neg)}.`);
+        }
+        document.getElementById("text-conduct").value = sentences.join(" ");
+      }
+
+      updateLiveLetter();
+    }
+
+    function selectEdtechValue(btn, text) {
+      document.querySelectorAll(".edtech-val-btn").forEach(b => {
+        b.className = "edtech-val-btn w-full text-left border border-slate-200 bg-white hover:bg-slate-50 p-3 rounded-xl text-xs sm:text-sm font-medium text-slate-700 transition";
+      });
+      btn.className = "edtech-val-btn selected w-full text-left border-2 border-mtbs-navy bg-white p-3 rounded-xl text-xs sm:text-sm font-semibold text-mtbs-navy transition";
+      selectedEdtechValueText = text;
+      regenerateNarrative("edtech");
+    }
+
+    function selectEndorsement(btn, text) {
+      selectedEndorsementText = selectedEndorsementText === text ? "" : text;
+      document.querySelectorAll(".endorse-btn").forEach(option => {
+        const selected = option === btn && Boolean(selectedEndorsementText);
+        option.classList.toggle("selected", selected);
+        option.setAttribute("aria-pressed", String(selected));
+        option.classList.toggle("bg-blue-50/70", selected);
+        option.classList.toggle("border-mtbs-navy", selected);
+      });
+      updateLiveLetter();
+    }
+
+    // Section Preview Modal (Preview full text of that section + Confirm or Cancel before saving)
+    function openSectionPreview(sectionNum, nextStep) {
+      if (sectionNum === 1 && subjectRegister.hasUnsavedChanges()) {
+        document.getElementById("subject-register").open = true;
+        document.getElementById("subject-record-status").textContent = "Save or cancel the subject record before previewing Screen 1.";
+        document.getElementById("save-subject-record").focus();
+        return;
+      }
+      updateLiveLetter();
+      pendingPreviewSection = sectionNum;
+      pendingNextStep = nextStep;
+
+      const titleEl = document.getElementById("preview-modal-title");
+      const bodyEl = document.getElementById("preview-modal-body");
+      const confirmBtn = document.getElementById("preview-confirm-btn");
+
+      if (sectionNum === 1) {
+        titleEl.textContent = "Preview: Screen 1 — Role, 2026 Subjects, Results & Moderation";
+        const intro = document.getElementById("letter-intro-para").innerHTML;
+        const taught = document.getElementById("letter-subjects-taught").textContent;
+        const mod = document.getElementById("letter-subjects-moderated").textContent;
+        const marksHtml = document.getElementById("letter-marks-table-container").innerHTML;
+        const hasMarks = !document.getElementById("letter-marks-wrapper").classList.contains("hidden");
+        bodyEl.innerHTML = `
+          <div class="space-y-3">
+            <p>${intro}</p>
+            <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs space-y-2">
+              <div><strong class="text-mtbs-navy">Subjects Facilitated (2026):</strong><br>${escapeWelkomText(taught)}</div>
+              <div><strong class="text-mtbs-navy">Subjects Moderated:</strong><br>${escapeWelkomText(mod || "No moderated subjects recorded")}</div>
+              ${hasMarks ? `<div><strong class="text-mtbs-navy">Semester results:</strong><div class="mt-1">${marksHtml}</div></div>` : ""}
+            </div>
+          </div>
+        `;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 1`;
+      } else if (sectionNum === 2) {
+        titleEl.textContent = "Preview: Screen 2 — Instructional Delivery & Facilitation";
+        const text = document.getElementById("text-delivery").value.trim() || "(No text entered yet)";
+        bodyEl.innerHTML = `
+          <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy">1. Instructional Delivery &amp; Classroom Facilitation</h4>
+          <p class="bg-white p-4 rounded-xl border border-slate-200">${text}</p>
+        `;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 2`;
+      } else if (sectionNum === 3) {
+        titleEl.textContent = "Preview: Screen 3 — Curriculum Artefacts & Teaching Material Quality";
+        const text = document.getElementById("text-materials").value.trim() || "(No text entered yet)";
+        bodyEl.innerHTML = `
+          <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy">2. Curriculum Artefacts &amp; Teaching Material Quality</h4>
+          <p class="bg-white p-4 rounded-xl border border-slate-200">${text}</p>
+        `;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 3`;
+      } else if (sectionNum === 4) {
+        titleEl.textContent = "Preview: Screen 4 — Educational Technology & Digital Tool Integration";
+        const text = document.getElementById("text-edtech").value.trim() || "(No text entered yet)";
+        bodyEl.innerHTML = `
+          <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy">3. Educational Technology &amp; Digital Tool Integration</h4>
+          <p class="bg-white p-4 rounded-xl border border-slate-200">${text}</p>
+        `;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 4`;
+      } else if (sectionNum === 5) {
+        titleEl.textContent = "Preview: Screen 5 — Professional Conduct & Overall Endorsement";
+        const text = document.getElementById("text-conduct").value.trim() || "(No text entered yet)";
+        bodyEl.innerHTML = `
+          <h4 class="text-xs font-bold uppercase tracking-wider text-mtbs-navy">4. Professional Conduct &amp; Overall Endorsement</h4>
+          <p class="bg-white p-4 rounded-xl border border-slate-200">${text}</p>
+        `;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Confirm &amp; Save Screen 5`;
+      } else if (sectionNum === 6) {
+        titleEl.textContent = "Full Reference Letter Preview — Final Confirmation";
+        const fullLetterClone = document.getElementById("printable-letter-area").innerHTML;
+        bodyEl.innerHTML = `<div class="bg-white p-4 rounded-xl border border-slate-200 text-xs space-y-3">${fullLetterClone}</div>`;
+        confirmBtn.innerHTML = `<i class="fa-solid fa-circle-check"></i> Confirm Full Letter &amp; Stop Reminders`;
+      }
+
+      document.getElementById("section-preview-modal").classList.remove("hidden");
+    }
+
+    function closeSectionPreview() {
+      document.getElementById("section-preview-modal").classList.add("hidden");
+    }
+
+    function confirmAndSaveSection() {
+      closeSectionPreview();
+      if (pendingPreviewSection) {
+        const badge = document.getElementById(`saved-badge-${pendingPreviewSection}`);
+        if (badge) badge.classList.remove("hidden");
+      }
+
+      if (pendingPreviewSection === 6) {
+        markEvaluationComplete();
+      } else {
+        showToast(`Screen ${pendingPreviewSection} confirmed and saved to your reference letter!`, "success");
+        if (pendingNextStep) {
+          goToStep(pendingNextStep);
+        }
+      }
+    }
+
+    // Handle Official MTBS Letterhead Image Upload
+    function handleLetterheadUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById("letterhead-preview-img");
+        img.src = e.target.result;
+        document.getElementById("letterhead-image-container").classList.remove("hidden");
+        document.getElementById("default-letterhead-header").classList.add("hidden");
+        document.getElementById("upload-status").classList.remove("hidden");
+        showToast("Official MTBS letterhead uploaded and applied to the printable reference letter!", "success");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Sync All Inputs, Subjects, Moderation & Narratives into the Live Printable Reference Letter
+    function updateLiveLetter() {
+      const candidate = document.getElementById("candidate-name").value.trim() || "2026 MTBS Facilitator / Lecturer";
+      const dept = document.getElementById("candidate-dept").value.trim() || "";
+      const evalName = document.getElementById("evaluator-name").value.trim() || "[Evaluator Name & Title]";
+      const evalContact = document.getElementById("evaluator-contact").value.trim() || "[Evaluator Email / Phone]";
+
+      const records = subjectRegister.read();
+      const displaySubject = record => record.subject + " (" + welkomSemester(record) + ")";
+      const taughtSubjects = records.filter(record => record.role !== "moderated").map(displaySubject);
+      const moderatedSubjects = records.filter(record => record.role !== "facilitated").map(displaySubject);
+
+      document.getElementById("letter-candidate-name").textContent = candidate.toUpperCase();
+      document.getElementById("letter-evaluator-name").textContent = evalName;
+      document.getElementById("letter-evaluator-contact").textContent = evalContact;
+      const departmentNote = dept ? " Department supplied for confirmation: " + dept + "." : "";
+      document.getElementById("letter-intro-para").textContent =
+        "Draft reference for " + candidate + " at Multitech Business School (Welkom Campus). MTBS should confirm employment dates, assigned duties and any results before signing." + departmentNote;
+      document.getElementById("letter-subjects-taught").textContent =
+        taughtSubjects.length > 0 ? taughtSubjects.join(" • ") : "No facilitated subjects recorded";
+
+      const modWrapper = document.getElementById("letter-moderation-wrapper");
+      modWrapper.classList.toggle("hidden", moderatedSubjects.length === 0);
+      document.getElementById("letter-subjects-moderated").textContent = moderatedSubjects.join(" • ");
+
+      const recordedRows = records.filter(record => record.result !== null);
+      const totalDistinctions = recordedRows.filter(welkomDistinction).length;
+      const marksWrapper = document.getElementById("letter-marks-wrapper");
+      const marksContainer = document.getElementById("letter-marks-table-container");
+      const distBadge = document.getElementById("letter-distinction-badge");
+      distBadge.classList.toggle("hidden", totalDistinctions === 0);
+      distBadge.textContent = totalDistinctions + (totalDistinctions === 1 ? " distinction" : " distinctions");
+      marksWrapper.classList.toggle("hidden", recordedRows.length === 0);
+      marksContainer.replaceChildren(...(recordedRows.length ? [renderWelkomResultsTable(recordedRows)] : []));
+
+      document.getElementById("letter-delivery-para").textContent = document.getElementById("text-delivery").value;
+      document.getElementById("letter-materials-para").textContent = document.getElementById("text-materials").value;
+      document.getElementById("letter-edtech-para").textContent = document.getElementById("text-edtech").value;
+      document.getElementById("letter-conduct-para").textContent = document.getElementById("text-conduct").value;
+      document.getElementById("letter-endorsement").textContent = selectedEndorsementText || "Endorsement pending MTBS review.";
+
+      const showStamp = document.getElementById("toggle-stamp-box").checked;
+      document.getElementById("cottage-stamp-box").classList.toggle("hidden", !showStamp);
+    }
+
+    // Reminder Modal & Desktop Notification Simulation
+    function updateSimulatedDay() {
+      if (isCompleted) return;
+      const val = document.getElementById("sim-day-select").value;
+      const statusText = document.getElementById("window-status-text");
+      const badge = document.getElementById("modal-day-badge");
+
+      if (val === "sunday") {
+        statusText.textContent = "Sunday — Automated 09:00 AM Notifications Paused";
+        badge.textContent = "Sunday (Paused)";
+      } else {
+        const day = parseInt(val, 10);
+        const left = 7 - day;
+        if (day < 4) {
+          statusText.textContent = `Active (Day ${day} of 7 — ${left} Days Left • Quiet Period)`;
+        } else if (day < 7) {
+          statusText.textContent = `Active (Day ${day} of 7 — ${left} Days Left • 09:00 AM Alert Active)`;
+        } else {
+          statusText.textContent = "Final Day (Day 7 of 7 — Closes Tonight • 09:00 AM Alert Active)";
+        }
+        badge.textContent = `Day ${day} of 7`;
+      }
+    }
+
+    function openReminderModal() {
+      document.getElementById("reminder-modal").classList.remove("hidden");
+    }
+
+    function closeReminderModal() {
+      document.getElementById("reminder-modal").classList.add("hidden");
+    }
+
+    function triggerDesktopPushDemo() {
+      showToast("Simulated 09:00 AM Desktop Alert: 'MTBS 2026 Facilitator Reference Log pending completion.'", "info");
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("Multitech Business School (Welkom)", {
+          body: "09:00 AM Reminder: Please complete the 2026 Facilitator Reference Log (printing costs covered)."
+        });
+      } else if ("Notification" in window && Notification.permission !== "denied") {
+        Notification.requestPermission().then(perm => {
+          if (perm === "granted") {
+            new Notification("Multitech Business School (Welkom)", {
+              body: "09:00 AM Reminder: Please complete the 2026 Facilitator Reference Log."
+            });
+          }
+        });
+      }
+    }
+
+    function markEvaluationComplete() {
+      isCompleted = true;
+      document.getElementById("window-status-text").innerHTML =
+        "<span class='text-emerald-300 font-bold'>Completed &amp; Confirmed — Automated 09:00 AM Reminders Stopped</span>";
+      showToast("Reference letter confirmed! Automated 09:00 AM reminders are now stopped. Ready to print and stamp.", "success");
+    }
+
+    // Populate Full Artefacts Tab (All 9 Subject Artefacts with 1 bullet per line)
+    function renderFullArtefactsTab() {
+      const grid = document.getElementById("full-artefacts-grid");
+      grid.innerHTML = SUBJECT_ARTEFACTS.map((item, idx) => `
+        <div class="border border-slate-200 rounded-2xl p-5 bg-slate-50/70 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-blue-100 text-mtbs-navy px-2.5 py-0.5 rounded-full">Subject ${idx + 1} of ${SUBJECT_ARTEFACTS.length}</span>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${item.subject}</h3>
+            <p class="text-xs font-bold text-mtbs-blue">${item.title}</p>
+            <div class="text-xs text-slate-700 space-y-1.5 bg-white p-3.5 rounded-xl border border-slate-200 leading-relaxed">
+              <p><strong class="text-mtbs-navy">Purpose:</strong> ${item.purpose}</p>
+              <p><strong class="text-mtbs-navy">Intended Audience:</strong> ${item.audience}</p>
+            </div>
+            <div class="text-xs text-slate-700 bg-blue-50/60 p-3.5 rounded-xl border border-blue-100 leading-relaxed">
+              ${item.inlineHtml}
+            </div>
+          </div>
+          <div class="flex flex-col gap-2">
+            ${ARTEFACTS_PUBLISHED ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-amber-500 hover:bg-amber-400 text-mtbs-navy text-xs font-bold py-2.5 rounded-xl transition">
+              <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i>Open Hosted Live URL
+            </a>` : `<span class="w-full text-center bg-slate-200 text-slate-600 text-xs font-semibold py-2.5 rounded-xl">${ARTEFACT_UNPUBLISHED_NOTE}</span>`}
+            <button data-artefact-index="${idx}" class="w-full bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs font-semibold py-2.5 rounded-xl transition">
+              Evaluate on Screen 3 &rarr;
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Initialize Page Immediately on DOM Parse
+    function initWelkomPortal() {
+      renderCurrentArtefact();
+      refreshAccordionGlows();
+      updateLiveLetter();
+      renderFullArtefactsTab();
+    }
+    initWelkomPortal();
+document.getElementById("local-register-import").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  const status = document.getElementById("local-register-status");
+  if (!file) return;
+  try {
+    const rows = JSON.parse(await file.text());
+    if (!Array.isArray(rows) || !rows.length || rows.some(row =>
+      typeof row?.subject !== "string" || !row.subject.trim() ||
+      !["1", "2"].includes(String(row.semester)) ||
+      !["facilitated", "moderated", "both"].includes(row.role) ||
+      (row.result != null && (!Number.isFinite(row.result) || row.result < 0 || row.result > 100)))) {
+      throw new Error("Invalid register");
+    }
+    const existing = JSON.parse(localStorage.getItem(welkomSubjectKey) || "[]");
+    const key = row => row.subject.trim().replace(/\s+/g, " ").toLowerCase() + "|" + row.semester;
+    const seen = new Set(existing.map(key));
+    for (const row of rows) {
+      if (seen.has(key(row))) continue;
+      seen.add(key(row));
+      existing.push({...row, id: crypto.randomUUID(), subject: row.subject.trim(),
+        semester: String(row.semester), result: row.result ?? null, confirmed: false});
+    }
+    localStorage.setItem(welkomSubjectKey, JSON.stringify(existing));
+    location.reload();
+  } catch {
+    status.textContent = "This file could not be imported. Choose a saved Welkom register JSON file.";
+  }
+});
+
+document.getElementById("full-artefacts-grid").addEventListener("click", event => {
+  const button = event.target.closest("[data-artefact-index]");
+  if (!button) return;
+  switchMainTab("portal");
+  goToStep(3);
+  currentArtefactIndex = Number(button.dataset.artefactIndex);
+  renderCurrentArtefact();
+});
+
+document.querySelectorAll("[data-welkom-click]").forEach(control => {
+  control.addEventListener("click", function (event) {
+    switch (this.getAttribute("data-welkom-click")) {
+      case "0": closeSectionPreview(); break;
+      case "1": confirmAndSaveSection(); break;
+      case "2": closeReminderModal(); break;
+      case "3": triggerDesktopPushDemo(); break;
+      case "4": switchMainTab('portal'); break;
+      case "5": switchMainTab('artefacts'); break;
+      case "6": switchMainTab('letter'); break;
+      case "7": openReminderModal(); break;
+      case "8": goToStep(1); break;
+      case "9": goToStep(2); break;
+      case "10": goToStep(3); break;
+      case "11": goToStep(4); break;
+      case "12": goToStep(5); break;
+      case "13": goToStep(6); break;
+      case "14": openSectionPreview(1, 2); break;
+      case "15": toggleAccordion('acc-delivery-pos-body', 'acc-delivery-pos-icon'); break;
+      case "16": toggleChip(this, 'delivery'); break;
+      case "17": toggleAccordion('acc-delivery-neu-body', 'acc-delivery-neu-icon'); break;
+      case "18": toggleAccordion('acc-delivery-neg-body', 'acc-delivery-neg-icon'); break;
+      case "19": regenerateNarrative('delivery'); break;
+      case "20": openSectionPreview(2, 3); break;
+      case "21": cycleArtefact(-1); break;
+      case "22": cycleArtefact(1); break;
+      case "23": toggleInlineArtefactViewer(); break;
+      case "24": toggleAccordion('acc-materials-pos-body', 'acc-materials-pos-icon'); break;
+      case "25": toggleChip(this, 'materials'); break;
+      case "26": toggleAccordion('acc-materials-neu-body', 'acc-materials-neu-icon'); break;
+      case "27": toggleAccordion('acc-materials-neg-body', 'acc-materials-neg-icon'); break;
+      case "28": regenerateNarrative('materials'); break;
+      case "29": openSectionPreview(3, 4); break;
+      case "30": selectEdtechValue(this, 'utilized standard institutional computing software and digital projectors as required for module delivery'); break;
+      case "31": selectEdtechValue(this, 'effectively leveraged practical digital tools and interactive demonstrations to reinforce core syllabus outcomes'); break;
+      case "32": selectEdtechValue(this, 'demonstrated forward-thinking EdTech leadership that significantly modernized lesson delivery, student engagement, and digital readiness'); break;
+      case "33": selectEdtechValue(this, 'made limited use of digital tools beyond basic projection and required support to maintain digital class records'); break;
+      case "34": selectEdtechValue(this, 'occasionally relied on unverified or overly complex digital tools without offline fallbacks, causing pacing delays during practical sessions'); break;
+      case "35": toggleAccordion('acc-edtech-pos-body', 'acc-edtech-pos-icon'); break;
+      case "36": toggleChip(this, 'edtech'); break;
+      case "37": toggleAccordion('acc-edtech-neu-body', 'acc-edtech-neu-icon'); break;
+      case "38": toggleAccordion('acc-edtech-neg-body', 'acc-edtech-neg-icon'); break;
+      case "39": regenerateNarrative('edtech'); break;
+      case "40": openSectionPreview(4, 5); break;
+      case "41": toggleAccordion('acc-conduct-pos-body', 'acc-conduct-pos-icon'); break;
+      case "42": toggleChip(this, 'conduct'); break;
+      case "43": toggleAccordion('acc-conduct-neu-body', 'acc-conduct-neu-icon'); break;
+      case "44": toggleAccordion('acc-conduct-neg-body', 'acc-conduct-neg-icon'); break;
+      case "45": selectEndorsement(this, 'Confirm completion of the stated 2026 lecturing and moderation allocation as a factual record of service.'); break;
+      case "46": selectEndorsement(this, 'Recommend with noted constructive development areas and structured academic supervision as a facilitator/lecturer.'); break;
+      case "47": selectEndorsement(this, 'Do not recommend for re-appointment or senior academic moderation at this stage due to the performance or administrative concerns noted above.'); break;
+      case "48": selectEndorsement(this, 'Strongly recommend for future lecturing, facilitation, and subject moderation positions.'); break;
+      case "49": selectEndorsement(this, 'Enthusiastically recommend without reservation for any lecturing, facilitation, or academic moderation role.'); break;
+      case "50": regenerateNarrative('conduct'); break;
+      case "51": openSectionPreview(5, 6); break;
+      case "52": openSectionPreview(6, null); break;
+      case "53": window.print(); break;
+      case "54": switchMainTab('portal'); goToStep(3); break;
+      case "55": switchMainTab('portal'); goToStep(6); break;
+    }
+  });
+});
+
+document.querySelectorAll("[data-welkom-change]").forEach(control => {
+  control.addEventListener("change", function (event) {
+    switch (this.getAttribute("data-welkom-change")) {
+      case "0": updateSimulatedDay(); break;
+      case "1": handleLetterheadUpload(event); break;
+      case "2": updateLiveLetter(); break;
+    }
+  });
+});
+
+document.querySelectorAll("[data-welkom-input]").forEach(control => {
+  control.addEventListener("input", function (event) {
+    switch (this.getAttribute("data-welkom-input")) {
+      case "0": updateLiveLetter(); break;
+    }
+  });
+});

@@ -21,9 +21,7 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:browser
       - name: Package preview
-        run: |
-          mkdir -p preview
-          cp index.html style.css app.js rules.js preview/
+        run: node build-static.js
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -32,5 +30,5 @@ jobs:
           if-no-files-found: ignore
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: synthetic-portal-preview
-          path: preview
+          name: welkom-portal-preview
+          path: dist

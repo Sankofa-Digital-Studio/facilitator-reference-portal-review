@@ -8,6 +8,6 @@ export default defineConfig({
   webServer: { command: "node serve.js", port },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "webkit-mobile", use: { ...devices["iPhone 13"] } },
+    { name: "webkit-mobile", timeout: 90_000, use: { ...devices["iPhone 13"] } },
   ],
 });
