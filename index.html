@@ -89,6 +89,14 @@
       #printable-letter-area p { orphans: 3; widows: 3; }
       .letter-signoff { display: grid !important; grid-template-columns: 1fr 1fr; }
       .letter-signature-line { min-height: 16mm; max-width: 100%; }
+      #printable-letter-area div:has(> :is(#letter-delivery-para, #letter-materials-para, #letter-edtech-para):empty) {
+        display: none;
+      }
+      #printable-letter-area .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 2.5mm;
+      }
+      #printable-letter-area .letter-signoff { padding-top: 4mm; }
+      #cottage-stamp-box > div { height: 24mm; width: 48mm; }
     }
   </style>
 </head>
