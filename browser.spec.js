@@ -111,6 +111,8 @@ test("Welkom draft, register, endorsement and A4 printing", async ({ page, brows
       await field("confirmed").selectOption("yes");
     }
     await page.locator("#save-subject-record").click();
+    await expect(page.locator("#subject-record-list")).toContainText(subject);
+    await expect(field("subject")).toBeEditable();
   };
   await addResult("Example cohort", "average");
   await addResult("Example result pending", "individual");
@@ -165,4 +167,154 @@ test("Welkom draft, register, endorsement and A4 printing", async ({ page, brows
     await page.pdf({ path: info.outputPath("welkom-a4-long.pdf"), preferCSSPageSize: true });
   }
   expect(errors).toEqual([]);
+});
+
+const formField = (page, name) => page.locator("#subject-record-form [name=" + name + "]");
+async function beginSubject(page, subject) {
+  if (!await page.locator("#subject-register").evaluate(el => el.open)) {
+    await page.locator("#subject-register summary").first().click();
+  }
+  await formField(page, "subject").fill(subject);
+  await formField(page, "semester").selectOption("1");
+  await formField(page, "role").selectOption("facilitated");
+}
+const saveRow = page => page.click("#save-subject-record");
+const rowList = page => page.locator("#subject-record-list");
+
+test("Welkom #7 parallel additions and a conflicting edit", async ({page, context}) => {
+  const other = await context.newPage();
+  await Promise.all([page.goto("/"), other.goto("/")]);
+  await beginSubject(page, "Alpha");
+  await beginSubject(other, "Beta");
+  // Dispatch simultaneous form submissions without moving touch focus between tabs.
+  await Promise.all([page, other].map(tab => tab.locator("#subject-record-form").evaluate(form => form.requestSubmit())));
+  for (const tab of [page, other]) {
+    await expect(tab.locator("#subject-record-status")).toContainText("Record added.");
+  }
+  for (const tab of [page, other]) {
+    await tab.bringToFront();
+    await expect(rowList(tab)).toContainText("Alpha");
+    await expect(rowList(tab)).toContainText("Beta");
+    await rowList(tab).getByRole("button", {name:/Edit Alpha/}).click();
+  }
+  await formField(other, "subject").fill("My edit");
+  await formField(page, "subject").fill("Their edit");
+  await saveRow(page);
+  await expect(rowList(other)).toContainText("Their edit");
+  const prompt = other.waitForEvent("dialog");
+  other.once("dialog", dialog => dialog.dismiss());
+  await saveRow(other);
+  expect((await prompt).message()).toContain("changed");
+  await expect(formField(other,"subject")).toHaveValue("My edit");
+  await page.reload();
+  await expect(rowList(page)).toContainText("Their edit");
+  await expect(rowList(page)).toContainText("Beta");
+});
+
+test("Welkom #8 #9 #11 local imports, conflicts and temporary details", async ({page}) => {
+  await page.goto("/");
+  const temporary = () => page.evaluate(() => !window.dispatchEvent(new Event("beforeunload",{cancelable:true})));
+  expect(await temporary()).toBe(false);
+  await page.getByLabel("Facilitator name").fill("Example only");
+  expect(await temporary()).toBe(true);
+  await page.click("#step-pill-5");
+  await page.fill("#text-conduct","Keep this observation");
+  await page.click("#step-pill-1");
+  await beginSubject(page,"In progress");
+  const a = {subject:"Alpha", semester:1, role:"facilitated", average:0};
+  const upload = rows => page.setInputFiles("#local-register-import", {
+    name:"fictional.json", mimeType:"application/json", buffer:Buffer.from(JSON.stringify(rows))
+  });
+  const report = page.locator("#import-report");
+  await upload([a, {...a,subject:"Beta"}]);
+  await expect(report).toContainText("2 added");
+  await upload([{...a,average:88,confirmed:true},{...a,subject:"Beta"},{...a,subject:"Gamma",average:101},{...a,subject:"Delta",average:null}]);
+  await expect(report).toContainText("1 added, 1 unchanged, 1 conflicting, 1 rejected");
+  await expect(report).toContainText("Gamma");
+  await expect(rowList(page)).toContainText("Class average 0%");
+  await expect(rowList(page)).not.toContainText("88%");
+  const decide = async accept => {
+    const dialog = page.waitForEvent("dialog");
+    const click = report.locator("button").click();
+    const prompt = await dialog;
+    if (accept) await prompt.accept();
+    else await prompt.dismiss();
+    await click;
+  };
+  await decide(false);
+  await expect(rowList(page)).not.toContainText("88%");
+  await decide(true);
+  await expect(rowList(page)).toContainText("88%");
+  await expect(page.getByLabel("Facilitator name")).toHaveValue("Example only");
+  await expect(page.locator("#text-conduct")).toHaveValue("Keep this observation");
+  await expect(formField(page,"subject")).toHaveValue("In progress");
+  expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toMatch(/Example only|Keep this observation|In progress/);
+});
+
+test("Welkom #10 block accidental printing of superseded distinctions", async ({page}) => {
+  await page.addInitScript(() => { window.printCalls=0; window.print=()=>window.printCalls++; });
+  await page.goto("/");
+  await beginSubject(page,"Alpha");
+  await page.click("#subject-result-inputs summary");
+  const field = name => formField(page,name);
+  await field("individual").fill("86");
+  await field("programme").selectOption({label:"Other"});
+  await field("body").fill("Example");
+  await field("threshold").fill("80");
+  await field("policy").fill("Example rule");
+  await field("confirmed").selectOption("yes");
+  await saveRow(page);
+  await expect(rowList(page)).toContainText("Distinction");
+  await rowList(page).getByRole("button",{name:/Edit Alpha/}).click();
+  await field("individual").fill("42");
+  await page.click("#nav-letter");
+  const warning=page.locator("#pending-subject");
+  await expect(warning).toContainText("Alpha (semester 1)");
+  await page.click('#printable-letter-area [data-welkom-click="53"]');
+  expect(await page.evaluate(()=>window.printCalls)).toBe(0);
+  await page.emulateMedia({media:"print"});
+  await expect(warning).toBeVisible();
+  await page.emulateMedia({media:"screen"});
+  await warning.locator("[data-return]").click();
+  await expect(field("individual")).toHaveValue("42");
+  await page.click("#nav-letter");
+  await warning.locator("[data-review]").click();
+  await expect(warning).toBeHidden();
+  await expect(page.locator("#printable-letter-area")).toContainText("42%");
+  await expect(page.locator("#letter-distinction-badge")).toBeHidden();
+  await page.click("#nav-portal");
+  await beginSubject(page,"Beta");
+  await page.click("#nav-letter");
+  await expect(warning).toContainText("Beta");
+  await warning.locator("[data-print]").click();
+  await expect.poll(()=>page.evaluate(()=>window.printCalls)).toBe(1);
+});
+
+test("Welkom legacy register survives migration and a stale edit cannot silently restore a deletion", async ({page,context}) => {
+  await page.goto("/");
+  await page.evaluate(() => localStorage.setItem("mtbs_welkom_2026_subject_register_v1", JSON.stringify([
+    {id:"sample", subject:"Legacy", semester:"1", role:"facilitated", metric:"average", result:0}
+  ])));
+  await page.reload();
+  await expect(rowList(page)).toContainText("Class average 0%");
+  await beginSubject(page,"New subject");
+  await saveRow(page);
+  await expect(rowList(page)).toContainText("New subject");
+  const second = await context.newPage();
+  await second.goto("/");
+  await rowList(second).getByRole("button",{name:/Edit Legacy/}).click();
+  await formField(second,"average").fill("75");
+  page.once("dialog", d=>d.accept());
+  await rowList(page).getByRole("button",{name:/Delete Legacy/}).click();
+  await expect(rowList(second)).not.toContainText("Legacy");
+  const prompt = second.waitForEvent("dialog");
+  const attempt = saveRow(second);
+  const message = await prompt;
+  expect(message.message()).toContain("deleted");
+  await message.dismiss();
+  await attempt;
+  await expect(formField(second,"average")).toHaveValue("75");
+  await page.reload();
+  await expect(rowList(page)).toContainText("New subject");
+  await expect(rowList(page)).not.toContainText("Legacy");
 });

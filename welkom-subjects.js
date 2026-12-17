@@ -87,13 +87,7 @@ function createWelkomSubjectRegister(onChange) {
   let records = [];
   let editing = null;
   let dirty = false;
-
-  try {
-    const stored = JSON.parse(localStorage.getItem(welkomSubjectKey) || "[]");
-    if (Array.isArray(stored)) records = stored.filter(record => record && typeof record.subject === "string").map(normaliseWelkomRecord);
-  } catch {
-    status.textContent = "Previously saved subject records could not be read in this browser.";
-  }
+  let revision = 0;
 
   function syncForm() {
     const individual = fields.individual.value !== "";
@@ -108,6 +102,7 @@ function createWelkomSubjectRegister(onChange) {
   }
 
   function reset() {
+    revision++;
     editing = null;
     dirty = false;
     form.reset();
@@ -120,7 +115,10 @@ function createWelkomSubjectRegister(onChange) {
   }
 
   function load(record) {
+    if (save.disabled) return;
     if (dirty && !window.confirm("Replace the unsaved changes in this form?")) return;
+    revision++;
+    original = record;
     editing = record.id;
     fields.subject.setCustomValidity("");
     for (const name of ["subject", "semester", "role", "average", "pass", "individual", "programme", "body", "threshold", "policy"]) {
@@ -165,10 +163,17 @@ function createWelkomSubjectRegister(onChange) {
         if (!resultList) {
           actions.append(action("Delete", `Delete ${context}`, () => {
             if (!window.confirm(`Delete the ${welkomSemester(record)} record for ${record.subject} and its results?`)) return;
-            records = records.filter(item => item.id !== record.id);
-            if (editing === record.id) reset();
-            commit("Record deleted.");
-            fields.subject.focus();
+            change(() => {
+              const current = records.find(r => r.id === record.id);
+              if (!same(record, current)) {
+                status.textContent = "This row changed. Review the latest version before deleting.";
+                return;
+              }
+              commit(records.filter(item => item.id !== record.id), "Record deleted.", () => {
+                if (editing === record.id) reset();
+                fields.subject.focus();
+              });
+            });
           }));
         }
         item.append(description, actions);
@@ -187,18 +192,159 @@ function createWelkomSubjectRegister(onChange) {
     document.getElementById("subject-results").classList.toggle("has-data-emerald", withResults.length > 0);
   }
 
-  function commit(message) {
+  let original = null;
+  let memoryOnly = false;
+  const key = row => row.subject.trim().replace(/\s+/g, " ").toLowerCase() + "|" + row.semester;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  // Serialize read/compare/write across browser processes. A Web Lock alone
+  // does not guarantee that another tab's localStorage cache has caught up.
+  const channel = typeof BroadcastChannel === "function" ? new BroadcastChannel(welkomSubjectKey) : null;
+  let transaction = null;
+  let afterSave = null;
+  let saving = 0;
+  const database = new Promise(resolve => {
     try {
-      localStorage.setItem(welkomSubjectKey, JSON.stringify(records));
-      status.textContent = `${message} Saved in this browser.`;
-    } catch {
-      status.textContent = `${message} Browser storage is unavailable. The change lasts until you close or reload this page.`;
-    }
+      const request = indexedDB.open(welkomSubjectKey, 1);
+      request.onupgradeneeded = () => request.result.createObjectStore("register");
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => resolve(null);
+    } catch { resolve(null); }
+  });
+
+  function showRows(latest) {
+    if (same(records, latest)) return;
+    records = latest;
     renderRows();
     onChange();
   }
 
+  async function change(run) {
+    if (run) saving++;
+    try {
+      const db = await database;
+      if (!db) {
+        // Keep edits available in this tab without overwriting a saved register.
+        if (!memoryOnly) {
+          status.textContent = "Storage unavailable. Changes in this tab are temporary.";
+          memoryOnly = true;
+        }
+        run?.();
+        return true;
+      }
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction("register", run ? "readwrite" : "readonly");
+        const store = tx.objectStore("register");
+        const read = store.get("rows");
+        let finish;
+        tx.onabort = () => reject(tx.error);
+        tx.oncomplete = () => {
+          finish?.();
+          resolve();
+        };
+        read.onsuccess = () => {
+          // Existing v1 rows seed the first transaction, never a stale tab copy.
+          const latest = read.result ?? JSON.parse(localStorage.getItem(welkomSubjectKey) ?? "[]").map(normaliseWelkomRecord);
+          showRows(latest);
+          if (!run) return;
+          transaction = store;
+          try {
+            run();
+            finish = afterSave;
+          } finally {
+            transaction = afterSave = null;
+          }
+        };
+      });
+    } catch {
+      status.textContent = "Could not access your register. Check browser storage before trying again.";
+      return false;
+    } finally {
+      if (run) saving--;
+    }
+    return true;
+  }
+
+  const refresh = () => change();
+  window.addEventListener("pageshow", refresh);
+  window.addEventListener("focus", refresh);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refresh();
+  });
+  channel?.addEventListener("message", refresh);
+
+  function commit(next, message, done = () => {}) {
+    const finish = () => {
+      showRows(next);
+      status.textContent = message + (memoryOnly ? " Temporary only. Storage is unavailable." : " Saved in this browser.");
+      if (!memoryOnly) channel?.postMessage("changed");
+      done();
+    };
+    if (memoryOnly) return finish();
+    transaction.put(next, "rows");
+    afterSave = finish;
+  }
+  function importRows(rows, report) {
+    return change(() => {
+      const next = records.slice();
+      const counts = {added: 0, unchanged: 0, conflicting: 0, rejected: 0};
+      const lines = [];
+      const choices = [];
+      const fieldsToCompare = ["role","average","individual","pass","body","programme","threshold","policy"];
+      rows.forEach((raw, index) => {
+        const name = typeof raw?.subject === "string" ? raw.subject.trim().replace(/\s+/g, " ") : "";
+        const sem = String(raw?.semester);
+        const label = name ? name + " (semester " + sem + ")" : "Row " + (index + 1);
+        const note = type => {
+          counts[type]++;
+          lines.push(label + ": " + type);
+        };
+        if (!name || !["1","2"].includes(sem) || !["facilitated","moderated","both"].includes(raw.role) ||
+            [raw.result, raw.average, raw.individual, raw.pass, raw.threshold].some(n => n != null && (!Number.isFinite(n) || n < 0 || n > 100)) ||
+            (raw.result != null && !Object.hasOwn(welkomMetrics, raw.metric)) ||
+            [raw.programme, raw.policy, raw.body].some(v => v != null && typeof v !== "string")) return note("rejected");
+        const source = normaliseWelkomRecord(raw);
+        const incoming = {id: crypto.randomUUID(), subject: name, semester: sem, confirmed: false};
+        for (const k of fieldsToCompare) incoming[k] = source[k] ?? (["body","programme","policy"].includes(k) ? "" : null);
+        const previous = next.find(item => key(item) === key(incoming));
+        if (!previous) {
+          next.push(incoming);
+          return note("added");
+        }
+        if (fieldsToCompare.every(k => (previous[k] ?? "") === (incoming[k] ?? ""))) return note("unchanged");
+        note("conflicting");
+        const button = document.createElement("button");
+        button.type = "button";
+        const describe = r => [welkomRoles[r.role], welkomResultText(r) || "no marks", r.programme, r.body, r.policy, r.threshold].filter(v => v != null && v !== "").join(", ");
+        button.textContent = "Review conflict: " + label;
+        button.onclick = () => change(() => {
+          const current = records.find(r => r.id === previous.id);
+          if (!same(previous, current)) {
+            button.textContent = "Row changed. Import again to compare " + label;
+            button.disabled = true;
+            return;
+          }
+          if (!window.confirm(label + "\nSaved: " + describe(current) + "\nIncoming: " + describe(incoming) +
+              "\nReplace the whole saved row and clear confirmation? Cancel keeps the saved row.")) return;
+          commit(records.map(r => r === current ? {...incoming, id: current.id} : r), "Row replaced.", () => {
+            button.disabled = true;
+            button.textContent = "Replaced: " + label;
+          });
+        });
+        choices.push(button);
+      });
+      const summary = () => {
+        report.textContent = Object.entries(counts).map(([k,n]) => n + " " + k).join(", ") +
+          (choices.length ? ". Saved rows kept unless you choose to replace them." : "") + "\n" + lines.join("\n");
+        report.append(...choices);
+        if (records.some(hasWelkomResults)) document.getElementById("subject-results").open = true;
+      };
+      if (counts.added) commit(next, "Register updated.", summary);
+      else summary();
+    });
+  }
   form.addEventListener("input", event => {
+    revision++;
     dirty = true;
     cancel.hidden = false;
     fields.subject.setCustomValidity("");
@@ -212,8 +358,7 @@ function createWelkomSubjectRegister(onChange) {
     if (resultInputs.contains(event.target)) resultInputs.open = true;
   }, true);
 
-  form.addEventListener("submit", event => {
-    event.preventDefault();
+  function saveRecord() {
     const subject = fields.subject.value.trim().replace(/\s+/g, " ");
     if (!subject || records.some(record => record.id !== editing &&
       record.subject.toLowerCase() === subject.toLowerCase() && record.semester === fields.semester.value)) {
@@ -238,11 +383,52 @@ function createWelkomSubjectRegister(onChange) {
       confirmed: !fields.confirmed.disabled && fields.confirmed.value === "yes"
     };
     const message = editing ? "Record updated." : "Record added.";
-    records = editing ? records.map(item => item.id === editing ? record : item) : [...records, record];
-    reset();
-    commit(message);
-    if (hasWelkomResults(record)) document.getElementById("subject-results").open = true;
-    fields.subject.focus();
+    if (editing && !same(original, records.find(r => r.id === editing))) {
+      if (!window.confirm("This row changed or was deleted since you opened it. Replace the latest version or restore your copy? Cancel keeps your edits open.")) return;
+      record.confirmed = false;
+    }
+    const next = records.filter(r => r.id !== editing);
+    const index = records.findIndex(r => r.id === editing);
+    next.splice(index < 0 ? next.length : index, 0, record);
+    const submitted = revision;
+    const review = reviewRequested;
+    commit(next, message, () => {
+      if (revision !== submitted) return;
+      reset();
+      if (hasWelkomResults(record)) document.getElementById("subject-results").open = true;
+      fields.subject.focus();
+      if (review) {
+        reviewRequested = false;
+        document.dispatchEvent(new Event("welkom-review"));
+      }
+    });
+  }
+  let reviewRequested = false;
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (save.disabled) return;
+    // Protect the submitted values until the transaction has actually committed.
+    save.disabled = true;
+    fields.subject.readOnly = true;
+    form.inert = true;
+    form.setAttribute("aria-busy", "true");
+    status.textContent = "Saving subject...";
+    change(() => {
+      fields.subject.readOnly = false;
+      saveRecord();
+      fields.subject.readOnly = true;
+    }).finally(() => {
+      reviewRequested = false;
+      form.inert = false;
+      fields.subject.readOnly = false;
+      save.disabled = false;
+      form.removeAttribute("aria-busy");
+      if (status.textContent === "Saving subject...") status.textContent = "Not saved. Review the subject and try again.";
+      if (form.getClientRects().length) {
+        fields.subject.focus();
+        fields.subject.reportValidity();
+      }
+    });
   });
   cancel.addEventListener("click", () => {
     reset();
@@ -251,10 +437,20 @@ function createWelkomSubjectRegister(onChange) {
   });
   reset();
   renderRows();
-  document.getElementById("subject-register").open = records.length > 0;
-  document.getElementById("subject-results").open = records.some(hasWelkomResults);
+  refresh().then(() => {
+    if (records.length) document.getElementById("subject-register").open = true;
+    if (records.some(hasWelkomResults)) document.getElementById("subject-results").open = true;
+  });
   return {
+    importRows,
+    refresh,
     read: () => records,
-    hasUnsavedChanges: () => dirty
+    pending: () => dirty ? (fields.subject.value.trim() || "New subject") + " (semester " + (fields.semester.value || "not selected") + ")" : "",
+    saveForReview() {
+      if (!form.reportValidity()) return;
+      reviewRequested = true;
+      form.requestSubmit();
+    },
+    hasUnsavedChanges: () => dirty || saving > 0 || (memoryOnly && records.length > 0)
   };
 }

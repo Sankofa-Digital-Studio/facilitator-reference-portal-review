@@ -217,6 +217,7 @@
 
     // Switch Top Navigation Views
     function switchMainTab(tab) {
+      pendingNotice();
       document.getElementById("view-portal").classList.toggle("hidden", tab !== "portal");
       document.getElementById("view-artefacts").classList.toggle("hidden", tab !== "artefacts");
       document.getElementById("view-letter").classList.toggle("hidden", tab !== "letter");
@@ -436,7 +437,10 @@
         confirmBtn.innerHTML = `<i class="fa-solid fa-check"></i> Use in draft`;
       } else if (sectionNum === 6) {
         titleEl.textContent = "Review the full draft";
-        const fullLetterClone = document.getElementById("printable-letter-area").innerHTML;
+        const previewCopy = document.getElementById("printable-letter-area").cloneNode(true);
+        previewCopy.querySelectorAll("button").forEach(button => button.remove());
+        previewCopy.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+        const fullLetterClone = previewCopy.innerHTML;
         bodyEl.innerHTML = `<div class="bg-white p-4 rounded-xl border border-slate-200 text-xs space-y-3">${fullLetterClone}</div>`;
         confirmBtn.innerHTML = `<i class="fa-solid fa-circle-check"></i> Finish reviewing draft`;
       }
@@ -567,36 +571,84 @@
       renderFullArtefactsTab();
     }
     initWelkomPortal();
-document.getElementById("local-register-import").addEventListener("change", async (event) => {
-  const file = event.target.files[0];
-  const status = document.getElementById("local-register-status");
-  if (!file) return;
-  try {
-    const rows = JSON.parse(await file.text());
-    if (!Array.isArray(rows) || !rows.length || rows.some(row =>
-      typeof row?.subject !== "string" || !row.subject.trim() ||
-      !["1", "2"].includes(String(row.semester)) ||
-      !["facilitated", "moderated", "both"].includes(row.role) ||
-      [row.result, row.average, row.pass, row.individual].some(value =>
-        value != null && (!Number.isFinite(value) || value < 0 || value > 100)))) {
-      throw new Error("Invalid register");
-    }
-    const existing = JSON.parse(localStorage.getItem(welkomSubjectKey) || "[]");
-    const key = row => row.subject.trim().replace(/\s+/g, " ").toLowerCase() + "|" + row.semester;
-    const seen = new Set(existing.map(key));
-    for (const row of rows) {
-      if (seen.has(key(row))) continue;
-      seen.add(key(row));
-      existing.push({...normaliseWelkomRecord(row), id: crypto.randomUUID(), subject: row.subject.trim(),
-        semester: String(row.semester), confirmed: false});
-    }
-    localStorage.setItem(welkomSubjectKey, JSON.stringify(existing));
-    location.reload();
-  } catch {
-    status.textContent = "This file could not be imported. Choose a saved Welkom register JSON file.";
+const editor = document.getElementById("subject-record-form");
+const warning = document.getElementById("pending-subject");
+const importStatus = document.getElementById("import-report");
+function pendingNotice() {
+  const name = subjectRegister.pending();
+  warning.hidden = !name;
+  warning.querySelector("strong").textContent = name ? "Unsaved changes to " + name + ". This draft shows saved results only." : "";
+}
+function editSubject() {
+  switchMainTab("portal");
+  goToStep(1);
+  document.getElementById("subject-register").open = true;
+  editor.elements.subject.focus();
+}
+warning.querySelector("[data-return]").onclick = editSubject;
+warning.querySelector("[data-review]").onclick = () => {
+  editSubject();
+  subjectRegister.saveForReview();
+};
+document.addEventListener("welkom-review", () => {
+  switchMainTab("letter");
+  document.getElementById("nav-letter").focus();
+});
+editor.addEventListener("input", pendingNotice);
+editor.addEventListener("reset", () => queueMicrotask(pendingNotice));
+document.addEventListener("click", () => queueMicrotask(pendingNotice));
+window.addEventListener("beforeprint", () => {
+  subjectRegister.refresh();
+  pendingNotice();
+});
+async function printDraft() {
+  if (!await subjectRegister.refresh()) {
+    showToast("Check your saved register before printing.");
+    return;
   }
+  pendingNotice();
+  if (!warning.hidden) {
+    warning.scrollIntoView({block:"center"});
+    warning.querySelector("[data-review]").focus();
+    return;
+  }
+  window.print();
+}
+warning.querySelector("[data-print]").onclick = async () => {
+  if (await subjectRegister.refresh()) window.print();
+};
+
+let temporary = false;
+document.addEventListener("input", event => {
+  if (!editor.contains(event.target) && event.target.id !== "local-register-import") temporary = true;
+});
+document.addEventListener("click", event => {
+  const action = event.target.closest("[data-welkom-click]")?.dataset.welkomClick;
+  if ([16,19,26,28,30,31,32,33,34,36,39,42,45,46,47,48,49,50].includes(Number(action))) temporary = true;
+});
+window.addEventListener("beforeunload", event => {
+  if (!temporary && !subjectRegister.hasUnsavedChanges()) return;
+  event.preventDefault();
+  event.returnValue = true;
 });
 
+document.getElementById("local-register-import").addEventListener("change", async event => {
+  const input = event.target;
+  const file = input.files[0];
+  if (!file) return;
+  input.disabled = true;
+  try {
+    const rows = JSON.parse(await file.text());
+    if (!Array.isArray(rows) || !rows.length) throw new Error();
+    importStatus.textContent = "Checking register...";
+    if (await subjectRegister.importRows(rows, importStatus) === false) importStatus.textContent = "Import failed. Check browser storage.";
+  } catch {
+    importStatus.textContent = "Could not import this file. Choose a non-empty Welkom register JSON array.";
+  } finally {
+    input.value = "";
+    input.disabled = false;
+  }
+});
 document.getElementById("full-artefacts-grid").addEventListener("click", event => {
   const button = event.target.closest("[data-artefact-index]");
   if (!button) return;
@@ -659,7 +711,7 @@ document.querySelectorAll("[data-welkom-click]").forEach(control => {
       case "50": regenerateNarrative('conduct'); break;
       case "51": openSectionPreview(5, 6); break;
       case "52": openSectionPreview(6, null); break;
-      case "53": window.print(); break;
+      case "53": printDraft(); break;
       case "54": switchMainTab('portal'); goToStep(3); break;
       case "55": switchMainTab('portal'); goToStep(6); break;
     }

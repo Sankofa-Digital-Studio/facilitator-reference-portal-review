@@ -247,6 +247,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <p class="register-note">Saved subject rows stay in this browser. Your name, reference text and reviewer details are temporary. Print a copy before refreshing or leaving.</p>
           <div>
             <label for="candidate-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Facilitator name</label>
             <input type="text" id="candidate-name" value="" data-welkom-input="0" placeholder="Enter full name" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-mtbs-navy focus:border-mtbs-navy outline-none" />
@@ -277,7 +278,7 @@
         <details id="subject-register" class="accordion-card subject-panel">
           <summary>Subject and semester records <span id="count-subject-records">0</span></summary>
           <div class="subject-panel-body">
-            <label for="local-register-import">Import saved register (JSON)</label><input id="local-register-import" type="file" accept=".json,application/json" aria-describedby="local-register-status"><p id="local-register-status" role="status">Imports stay in this browser. MTBS still needs to confirm subject assignments, roles, marks and any distinction rule.</p><p id="subject-register-empty">Add a subject for each semester you actually facilitated or moderated.</p>
+            <label for="local-register-import">Import saved register (JSON)</label><input id="local-register-import" type="file" accept=".json,application/json" aria-describedby="local-register-status"><p id="local-register-status" role="status">Imports stay in this browser. MTBS still needs to confirm subject assignments, roles, marks and any distinction rule.</p><div id="import-report" role="status"></div><p id="subject-register-empty">Add a subject for each semester you actually facilitated or moderated.</p>
             <ul id="subject-record-list" class="subject-record-list"></ul>
             <form id="subject-record-form">
               <h3 id="subject-form-title">Add a subject record</h3>
@@ -1120,6 +1121,15 @@
             <i class="fa-solid fa-print mr-1"></i> Print Now
           </button>
         </div>
+
+        <aside id="pending-subject" role="alert" hidden>
+          <strong></strong>
+          <div class="no-print">
+            <button type="button" data-review>Save and review</button>
+            <button type="button" data-return>Return to editing</button>
+            <button type="button" data-print>Print saved values only</button>
+          </div>
+        </aside>
 
         <!-- Uploaded Letterhead Image OR Default MTBS Banner -->
         <div id="letterhead-image-container" class="hidden w-full border-b-2 border-mtbs-navy pb-4">
