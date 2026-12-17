@@ -111,6 +111,8 @@ test("Welkom draft, register, endorsement and A4 printing", async ({ page, brows
       await field("confirmed").selectOption("yes");
     }
     await page.locator("#save-subject-record").click();
+    await expect(page.locator("#subject-record-list")).toContainText(subject);
+    await expect(field("subject")).toBeEditable();
   };
   await addResult("Example cohort", "average");
   await addResult("Example result pending", "individual");

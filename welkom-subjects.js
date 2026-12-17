@@ -115,6 +115,7 @@ function createWelkomSubjectRegister(onChange) {
   }
 
   function load(record) {
+    if (save.disabled) return;
     if (dirty && !window.confirm("Replace the unsaved changes in this form?")) return;
     revision++;
     original = record;
@@ -405,9 +406,28 @@ function createWelkomSubjectRegister(onChange) {
   let reviewRequested = false;
   form.addEventListener("submit", event => {
     event.preventDefault();
-    const requested = revision;
+    if (save.disabled) return;
+    // Protect the submitted values until the transaction has actually committed.
+    save.disabled = true;
+    fields.subject.readOnly = true;
+    form.inert = true;
+    form.setAttribute("aria-busy", "true");
+    status.textContent = "Saving subject...";
     change(() => {
-      try { if (requested === revision) saveRecord(); } finally { reviewRequested = false; }
+      fields.subject.readOnly = false;
+      saveRecord();
+      fields.subject.readOnly = true;
+    }).finally(() => {
+      reviewRequested = false;
+      form.inert = false;
+      fields.subject.readOnly = false;
+      save.disabled = false;
+      form.removeAttribute("aria-busy");
+      if (status.textContent === "Saving subject...") status.textContent = "Not saved. Review the subject and try again.";
+      if (form.getClientRects().length) {
+        fields.subject.focus();
+        fields.subject.reportValidity();
+      }
     });
   });
   cancel.addEventListener("click", () => {
