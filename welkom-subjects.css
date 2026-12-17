@@ -59,3 +59,18 @@
 .subject-results-table th, .subject-results-table td { padding: .35rem .25rem; border-block-end: 1px solid #dbe3ee; overflow-wrap: anywhere; vertical-align: top; }
 .subject-results-table th { color: #0b2545; }
 .subject-results-table th:first-child { width: 38%; }
+
+.register-note, #pending-subject:not([hidden]), #import-report:not(:empty) {
+  background: #f5f2ff; border-left: 4px solid #604497; border-radius: 8px;
+  padding: 12px; color: #32254a; font-size: 14px; line-height: 1.5;
+  margin-bottom: 12px; overflow-wrap: anywhere;
+}
+#pending-subject:not([hidden]) { background: #fff7df; border-color: #ab6407; }
+#import-report { white-space: pre-line; }
+#import-report button, #pending-subject button {
+  background: #482d75; color: white; font-weight: 600; padding: 10px;
+  border-radius: 8px; margin: 8px 4px 0 0; min-height: 44px; max-width: 100%;
+}
+#import-report button { display: block; }
+#import-report button:disabled { background: #605c68; }
+@media screen { .register-note { grid-column: 1 / -1; } }

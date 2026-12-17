@@ -166,3 +166,114 @@ test("Welkom draft, register, endorsement and A4 printing", async ({ page, brows
   }
   expect(errors).toEqual([]);
 });
+
+const formField = (page, name) => page.locator("#subject-record-form [name=" + name + "]");
+async function beginSubject(page, subject) {
+  if (!await page.locator("#subject-register").evaluate(el => el.open)) {
+    await page.locator("#subject-register summary").first().click();
+  }
+  await formField(page, "subject").fill(subject);
+  await formField(page, "semester").selectOption("1");
+  await formField(page, "role").selectOption("facilitated");
+}
+const saveRow = page => page.click("#save-subject-record");
+const rowList = page => page.locator("#subject-record-list");
+
+test("Welkom #7 parallel additions and a conflicting edit", async ({page, context}) => {
+  const other = await context.newPage();
+  await Promise.all([page.goto("/"), other.goto("/")]);
+  await beginSubject(page, "Alpha");
+  await beginSubject(other, "Beta");
+  await Promise.all([saveRow(page), saveRow(other)]);
+  for (const tab of [page, other]) {
+    await tab.bringToFront();
+    await expect(rowList(tab)).toContainText("Alpha");
+    await expect(rowList(tab)).toContainText("Beta");
+    await rowList(tab).getByRole("button", {name:/Edit Alpha/}).click();
+  }
+  await formField(other, "subject").fill("My edit");
+  await formField(page, "subject").fill("Their edit");
+  await saveRow(page);
+  await expect(rowList(other)).toContainText("Their edit");
+  const prompt = other.waitForEvent("dialog");
+  other.once("dialog", dialog => dialog.dismiss());
+  await saveRow(other);
+  expect((await prompt).message()).toContain("changed");
+  await expect(formField(other,"subject")).toHaveValue("My edit");
+  await page.reload();
+  await expect(rowList(page)).toContainText("Their edit");
+  await expect(rowList(page)).toContainText("Beta");
+});
+
+test("Welkom #8 #9 #11 local imports, conflicts and temporary details", async ({page}) => {
+  await page.goto("/");
+  const temporary = () => page.evaluate(() => !window.dispatchEvent(new Event("beforeunload",{cancelable:true})));
+  expect(await temporary()).toBe(false);
+  await page.getByLabel("Facilitator name").fill("Example only");
+  expect(await temporary()).toBe(true);
+  await page.click("#step-pill-5");
+  await page.fill("#text-conduct","Keep this observation");
+  await page.click("#step-pill-1");
+  await beginSubject(page,"In progress");
+  const a = {subject:"Alpha", semester:1, role:"facilitated", average:0};
+  const upload = rows => page.setInputFiles("#local-register-import", {
+    name:"fictional.json", mimeType:"application/json", buffer:Buffer.from(JSON.stringify(rows))
+  });
+  const report = page.locator("#import-report");
+  await upload([a, {...a,subject:"Beta"}]);
+  await expect(report).toContainText("2 added");
+  await upload([{...a,average:88,confirmed:true},{...a,subject:"Beta"},{...a,subject:"Gamma",average:101},{...a,subject:"Delta",average:null}]);
+  await expect(report).toContainText("1 added, 1 unchanged, 1 conflicting, 1 rejected");
+  await expect(report).toContainText("Gamma");
+  await expect(rowList(page)).toContainText("Class average 0%");
+  await expect(rowList(page)).not.toContainText("88%");
+  page.once("dialog", d=>d.dismiss());
+  await report.locator("button").click();
+  await expect(rowList(page)).not.toContainText("88%");
+  page.once("dialog", d=>d.accept());
+  await report.locator("button").click();
+  await expect(rowList(page)).toContainText("88%");
+  await expect(page.getByLabel("Facilitator name")).toHaveValue("Example only");
+  await expect(page.locator("#text-conduct")).toHaveValue("Keep this observation");
+  await expect(formField(page,"subject")).toHaveValue("In progress");
+  expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toMatch(/Example only|Keep this observation|In progress/);
+});
+
+test("Welkom #10 block accidental printing of superseded distinctions", async ({page}) => {
+  await page.addInitScript(() => { window.printCalls=0; window.print=()=>window.printCalls++; });
+  await page.goto("/");
+  await beginSubject(page,"Alpha");
+  await page.click("#subject-result-inputs summary");
+  const field = name => formField(page,name);
+  await field("individual").fill("86");
+  await field("programme").selectOption({label:"Other"});
+  await field("body").fill("Example");
+  await field("threshold").fill("80");
+  await field("policy").fill("Example rule");
+  await field("confirmed").selectOption("yes");
+  await saveRow(page);
+  await expect(rowList(page)).toContainText("Distinction");
+  await rowList(page).getByRole("button",{name:/Edit Alpha/}).click();
+  await field("individual").fill("42");
+  await page.click("#nav-letter");
+  const warning=page.locator("#pending-subject");
+  await expect(warning).toContainText("Alpha (semester 1)");
+  await page.click('#printable-letter-area [data-welkom-click="53"]');
+  expect(await page.evaluate(()=>window.printCalls)).toBe(0);
+  await page.emulateMedia({media:"print"});
+  await expect(warning).toBeVisible();
+  await page.emulateMedia({media:"screen"});
+  await warning.locator("[data-return]").click();
+  await expect(field("individual")).toHaveValue("42");
+  await page.click("#nav-letter");
+  await warning.locator("[data-review]").click();
+  await expect(warning).toBeHidden();
+  await expect(page.locator("#printable-letter-area")).toContainText("42%");
+  await expect(page.locator("#letter-distinction-badge")).toBeHidden();
+  await page.click("#nav-portal");
+  await beginSubject(page,"Beta");
+  await page.click("#nav-letter");
+  await expect(warning).toContainText("Beta");
+  await warning.locator("[data-print]").click();
+  expect(await page.evaluate(()=>window.printCalls)).toBe(1);
+});

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## [v1.1.0](https://github.com/Sankofa-Digital-Studio/facilitator-reference-portal-review/releases/tag/v1.1.0) - 2026-12-17
+
+### Fixed
+
+- Preserve independent changes across tabs and check for conflicting edits or deletions (#7).
+- Import rows without reloading the draft. Report rejected rows and compare conflicts before replacing saved results (#8, #9).
+- Flag pending subject edits before printing and offer a path to save and review the corrected draft (#10).
+- Explain what stays in the browser and request a warning before leaving temporary work (#11).
+
 ## [v1.0.0](https://github.com/Sankofa-Digital-Studio/facilitator-reference-portal-review/releases/tag/v1.0.0) - 2026-12-17
 
 ### Fixed
