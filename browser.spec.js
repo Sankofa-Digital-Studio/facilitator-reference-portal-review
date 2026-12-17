@@ -184,7 +184,11 @@ test("Welkom #7 parallel additions and a conflicting edit", async ({page, contex
   await Promise.all([page.goto("/"), other.goto("/")]);
   await beginSubject(page, "Alpha");
   await beginSubject(other, "Beta");
-  await Promise.all([saveRow(page), saveRow(other)]);
+  // Dispatch simultaneous form submissions without moving touch focus between tabs.
+  await Promise.all([page, other].map(tab => tab.locator("#subject-record-form").evaluate(form => form.requestSubmit())));
+  for (const tab of [page, other]) {
+    await expect(tab.locator("#subject-record-status")).toContainText("Record added.");
+  }
   for (const tab of [page, other]) {
     await tab.bringToFront();
     await expect(rowList(tab)).toContainText("Alpha");
@@ -227,11 +231,17 @@ test("Welkom #8 #9 #11 local imports, conflicts and temporary details", async ({
   await expect(report).toContainText("Gamma");
   await expect(rowList(page)).toContainText("Class average 0%");
   await expect(rowList(page)).not.toContainText("88%");
-  page.once("dialog", d=>d.dismiss());
-  await report.locator("button").click();
+  const decide = async accept => {
+    const dialog = page.waitForEvent("dialog");
+    const click = report.locator("button").click();
+    const prompt = await dialog;
+    if (accept) await prompt.accept();
+    else await prompt.dismiss();
+    await click;
+  };
+  await decide(false);
   await expect(rowList(page)).not.toContainText("88%");
-  page.once("dialog", d=>d.accept());
-  await report.locator("button").click();
+  await decide(true);
   await expect(rowList(page)).toContainText("88%");
   await expect(page.getByLabel("Facilitator name")).toHaveValue("Example only");
   await expect(page.locator("#text-conduct")).toHaveValue("Keep this observation");
@@ -275,5 +285,34 @@ test("Welkom #10 block accidental printing of superseded distinctions", async ({
   await page.click("#nav-letter");
   await expect(warning).toContainText("Beta");
   await warning.locator("[data-print]").click();
-  expect(await page.evaluate(()=>window.printCalls)).toBe(1);
+  await expect.poll(()=>page.evaluate(()=>window.printCalls)).toBe(1);
+});
+
+test("Welkom legacy register survives migration and a stale edit cannot silently restore a deletion", async ({page,context}) => {
+  await page.goto("/");
+  await page.evaluate(() => localStorage.setItem("mtbs_welkom_2026_subject_register_v1", JSON.stringify([
+    {id:"sample", subject:"Legacy", semester:"1", role:"facilitated", metric:"average", result:0}
+  ])));
+  await page.reload();
+  await expect(rowList(page)).toContainText("Class average 0%");
+  await beginSubject(page,"New subject");
+  await saveRow(page);
+  await expect(rowList(page)).toContainText("New subject");
+  const second = await context.newPage();
+  await second.goto("/");
+  await rowList(second).getByRole("button",{name:/Edit Legacy/}).click();
+  await formField(second,"average").fill("75");
+  page.once("dialog", d=>d.accept());
+  await rowList(page).getByRole("button",{name:/Delete Legacy/}).click();
+  await expect(rowList(second)).not.toContainText("Legacy");
+  const prompt = second.waitForEvent("dialog");
+  const attempt = saveRow(second);
+  const message = await prompt;
+  expect(message.message()).toContain("deleted");
+  await message.dismiss();
+  await attempt;
+  await expect(formField(second,"average")).toHaveValue("75");
+  await page.reload();
+  await expect(rowList(page)).toContainText("New subject");
+  await expect(rowList(page)).not.toContainText("Legacy");
 });

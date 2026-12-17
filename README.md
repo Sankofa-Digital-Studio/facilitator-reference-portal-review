@@ -12,6 +12,8 @@ Older single-result rows load into the matching field. Use the same browser prof
 
 Only saved subject rows persist in this browser. Your name, observations, reviewer details and unfinished edits are temporary. Print a copy before leaving. Some mobile browsers skip exit warnings.
 
+Close older portal tabs before updating. This version reads the existing localStorage register until your first successful write to IndexedDB in the same browser profile. The old localStorage copy remains on this device and no longer receives edits. Clearing site data removes both copies.
+
 Importing a JSON register keeps the open draft. Review each conflict to compare values. Cancel keeps the saved row. Replacing a row clears its distinction confirmation. If another tab changed the same subject, review the latest row before overwriting it.
 
 When the draft shows an unsaved subject, choose **Save and review** before printing. **Print saved values only** excludes the unfinished edit and leaves a warning on the copy.

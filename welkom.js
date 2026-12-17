@@ -601,8 +601,8 @@ window.addEventListener("beforeprint", () => {
   subjectRegister.refresh();
   pendingNotice();
 });
-function printDraft() {
-  if (!subjectRegister.refresh()) {
+async function printDraft() {
+  if (!await subjectRegister.refresh()) {
     showToast("Check your saved register before printing.");
     return;
   }
@@ -614,8 +614,8 @@ function printDraft() {
   }
   window.print();
 }
-warning.querySelector("[data-print]").onclick = () => {
-  if (subjectRegister.refresh()) window.print();
+warning.querySelector("[data-print]").onclick = async () => {
+  if (await subjectRegister.refresh()) window.print();
 };
 
 let temporary = false;
@@ -641,7 +641,7 @@ document.getElementById("local-register-import").addEventListener("change", asyn
     const rows = JSON.parse(await file.text());
     if (!Array.isArray(rows) || !rows.length) throw new Error();
     importStatus.textContent = "Checking register...";
-    await subjectRegister.importRows(rows, importStatus);
+    if (await subjectRegister.importRows(rows, importStatus) === false) importStatus.textContent = "Import failed. Check browser storage.";
   } catch {
     importStatus.textContent = "Could not import this file. Choose a non-empty Welkom register JSON array.";
   } finally {
