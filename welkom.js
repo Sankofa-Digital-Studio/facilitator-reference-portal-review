@@ -506,7 +506,7 @@
       modWrapper.classList.toggle("hidden", moderatedSubjects.length === 0);
       document.getElementById("letter-subjects-moderated").textContent = moderatedSubjects.join(" • ");
 
-      const recordedRows = records.filter(record => record.result !== null);
+      const recordedRows = records.filter(hasWelkomResults);
       const totalDistinctions = recordedRows.filter(welkomDistinction).length;
       const marksWrapper = document.getElementById("letter-marks-wrapper");
       const marksContainer = document.getElementById("letter-marks-table-container");
@@ -577,7 +577,8 @@ document.getElementById("local-register-import").addEventListener("change", asyn
       typeof row?.subject !== "string" || !row.subject.trim() ||
       !["1", "2"].includes(String(row.semester)) ||
       !["facilitated", "moderated", "both"].includes(row.role) ||
-      (row.result != null && (!Number.isFinite(row.result) || row.result < 0 || row.result > 100)))) {
+      [row.result, row.average, row.pass, row.individual].some(value =>
+        value != null && (!Number.isFinite(value) || value < 0 || value > 100)))) {
       throw new Error("Invalid register");
     }
     const existing = JSON.parse(localStorage.getItem(welkomSubjectKey) || "[]");
@@ -586,8 +587,8 @@ document.getElementById("local-register-import").addEventListener("change", asyn
     for (const row of rows) {
       if (seen.has(key(row))) continue;
       seen.add(key(row));
-      existing.push({...row, id: crypto.randomUUID(), subject: row.subject.trim(),
-        semester: String(row.semester), result: row.result ?? null, confirmed: false});
+      existing.push({...normaliseWelkomRecord(row), id: crypto.randomUUID(), subject: row.subject.trim(),
+        semester: String(row.semester), confirmed: false});
     }
     localStorage.setItem(welkomSubjectKey, JSON.stringify(existing));
     location.reload();

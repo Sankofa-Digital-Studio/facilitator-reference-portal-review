@@ -98,8 +98,11 @@ test("Welkom draft, register, endorsement and A4 printing", async ({ page, brows
     if (await page.locator("#subject-result-inputs").getAttribute("open") === null) {
       await page.locator("#subject-result-inputs summary").click();
     }
-    await field("metric").selectOption(metric);
-    await field("result").fill("86");
+    await field(metric).fill("86");
+    if (verified) {
+      await field("average").fill("72.5");
+      await field("pass").fill("95");
+    }
     if (verified) {
       await field("programme").selectOption({ label: "Other" });
       await field("body").fill("Example board");
@@ -115,6 +118,18 @@ test("Welkom draft, register, endorsement and A4 printing", async ({ page, brows
   await addResult("Example result verified", "individual", true);
   await expect(page.locator("#letter-distinction-badge")).toHaveText("1 distinction");
   await page.reload();
+  const resultRow = draft.locator("tr").filter({ hasText: "Example result verified" });
+  await expect(resultRow).toHaveCount(1);
+  for (const label of ["Class average 72.5%", "Pass rate 95%", "Individual final mark 86%"]) {
+    await expect(resultRow).toContainText(label);
+  }
+  await page.locator("#subject-record-list").getByRole("button", { name: /Edit Example result verified/ }).click();
+  await field("average").fill("0");
+  await field("pass").fill("");
+  await page.locator("#save-subject-record").click();
+  await expect(resultRow).toContainText("Class average 0%");
+  await expect(resultRow).not.toContainText("Pass rate");
+
   await expect(page.locator("#letter-subjects-taught")).toContainText("Example cohort");
   await expect(page.locator("#letter-distinction-badge")).toHaveText("1 distinction");
   await page.getByLabel("Facilitator name").fill("Avery Example");
