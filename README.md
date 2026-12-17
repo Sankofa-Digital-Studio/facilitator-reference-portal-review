@@ -2,15 +2,22 @@
 
 The production entry point is the Welkom reference draft. Users can enter known facts, keep subject and semester records in their browser, and print an A4 draft for MTBS to verify. The earlier synthetic review remains available at `/demo.html`.
 
+## Record a subject
 
-The repository also contains an independent, synthetic demonstration of evidence and reviewer approval. The documentation below describes that demonstration.
+Open the [Welkom portal](https://facilitator-reference-portal-review.vercel.app/) and add one row per subject and semester. Enter any combination of class average, individual mark and pass rate. Leave unknown percentages blank. Zero means a measured result of 0%. Only an individual mark can support a distinction, subject to confirmation and the applicable grading rule.
+
+Older single-result rows load into the matching field. Use the same browser profile and site to access saved rows. Keep exports private and use fictional examples in [issue reports](https://github.com/Sankofa-Digital-Studio/facilitator-reference-portal-review/issues/new/choose).
+
+## Synthetic demonstration
+
+The documentation below describes the independent demonstration of evidence and reviewer approval.
 
 - [Review guide](docs/review-guide.md)
 - [Verification checklist](docs/verification-checklist.md)
 
 The workflow begins with an unsigned draft, records the evidence for each claim and requires an explicit reviewer decision before producing an approved reference.
 
-## Run the synthetic portal
+## Run locally
 
 Run `npm ci` and `node serve.js`, then open http://127.0.0.1:4173 for Welkom or http://127.0.0.1:4173/demo.html for the synthetic demonstration. Run `npm test` for the rule checks. Install the Playwright browsers with `npx playwright install chromium webkit` and run `npm run test:browser` for the browser and print checks.
 

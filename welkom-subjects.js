@@ -12,14 +12,34 @@ const welkomMetrics = {
   pass: "Pass rate"
 };
 
+// Older browser saves and JSON exports contain one metric/result pair.
+function normaliseWelkomRecord(record) {
+  const { metric, result, ...row } = record;
+  if (Object.hasOwn(welkomMetrics, metric) && row[metric] == null) {
+    row[metric] = result ?? null;
+  }
+  return row;
+}
+
+function hasWelkomResults(record) {
+  return Object.keys(welkomMetrics).some(key => record[key] != null);
+}
+
+function welkomResultText(record) {
+  return Object.entries(welkomMetrics)
+    .filter(([key]) => record[key] != null)
+    .map(([key, label]) => `${label} ${record[key]}%`)
+    .join(" · ");
+}
+
 function welkomSemester(record) {
   return `Semester ${record.semester}`;
 }
 
 function welkomDistinction(record) {
-  return record.metric === "individual" && record.result !== null &&
+  return record.individual != null &&
     record.programme && record.body && record.policy && record.threshold !== null &&
-    record.confirmed && record.result >= record.threshold;
+    record.confirmed && record.individual >= record.threshold;
 }
 
 function escapeWelkomText(value) {
@@ -32,7 +52,7 @@ function renderWelkomResultsTable(records) {
   const table = document.createElement("table");
   table.className = "subject-results-table";
   const header = table.createTHead().insertRow();
-  for (const label of ["Subject and semester", "Result", "Grading context"]) {
+  for (const label of ["Subject and semester", "Results", "Grading context"]) {
     const cell = document.createElement("th");
     cell.scope = "col";
     cell.textContent = label;
@@ -42,7 +62,7 @@ function renderWelkomResultsTable(records) {
   records.forEach(record => {
     const row = body.insertRow();
     row.insertCell().textContent = `${record.subject} · ${welkomSemester(record)}`;
-    row.insertCell().textContent = `${welkomMetrics[record.metric]} ${record.result}%`;
+    row.insertCell().textContent = welkomResultText(record);
     const context = [record.programme, record.body].filter(Boolean);
     if (welkomDistinction(record)) {
       context.push(`Distinction (${record.threshold}% minimum, ${record.policy})`);
@@ -70,21 +90,18 @@ function createWelkomSubjectRegister(onChange) {
 
   try {
     const stored = JSON.parse(localStorage.getItem(welkomSubjectKey) || "[]");
-    if (Array.isArray(stored)) records = stored.filter(record => record && typeof record.subject === "string");
+    if (Array.isArray(stored)) records = stored.filter(record => record && typeof record.subject === "string").map(normaliseWelkomRecord);
   } catch {
     status.textContent = "Previously saved subject records could not be read in this browser.";
   }
 
   function syncForm() {
-    const hasResult = fields.result.value !== "";
-    fields.metric.required = hasResult;
-    fields.result.required = fields.metric.value !== "";
-    const individual = fields.metric.value === "individual";
+    const individual = fields.individual.value !== "";
     rule.hidden = !individual;
     const hasBody = fields.programme.value !== "" && fields.body.value.trim() !== "";
     confirmation.hidden = !hasBody;
     fields.threshold.disabled = fields.policy.disabled = !(individual && hasBody);
-    const hasRule = individual && hasBody && hasResult && fields.result.validity.valid &&
+    const hasRule = individual && hasBody && fields.individual.validity.valid &&
       fields.threshold.value !== "" && fields.threshold.validity.valid && fields.policy.value.trim() !== "";
     fields.confirmed.disabled = !hasRule;
     if (!hasRule) fields.confirmed.value = "";
@@ -106,7 +123,7 @@ function createWelkomSubjectRegister(onChange) {
     if (dirty && !window.confirm("Replace the unsaved changes in this form?")) return;
     editing = record.id;
     fields.subject.setCustomValidity("");
-    for (const name of ["subject", "semester", "role", "metric", "result", "programme", "body", "threshold", "policy"]) {
+    for (const name of ["subject", "semester", "role", "average", "pass", "individual", "programme", "body", "threshold", "policy"]) {
       fields[name].value = record[name] ?? "";
     }
     fields.confirmed.value = record.confirmed ? "yes" : "";
@@ -115,7 +132,7 @@ function createWelkomSubjectRegister(onChange) {
     cancel.hidden = false;
     dirty = false;
     document.getElementById("subject-register").open = true;
-    resultInputs.open = record.result !== null || Boolean(record.programme || record.body);
+    resultInputs.open = hasWelkomResults(record) || Boolean(record.programme || record.body);
     syncForm();
     fields.subject.focus();
   }
@@ -138,7 +155,7 @@ function createWelkomSubjectRegister(onChange) {
         const context = `${record.subject}, ${welkomSemester(record)}`;
         name.textContent = record.subject;
         const details = [welkomSemester(record), welkomRoles[record.role]];
-        if (record.result !== null) details.push(`${welkomMetrics[record.metric]} ${record.result}%`);
+        if (hasWelkomResults(record)) details.push(welkomResultText(record));
         if (welkomDistinction(record)) details.push("Distinction");
         meta.textContent = details.join(" · ");
         description.append(name, meta);
@@ -147,7 +164,7 @@ function createWelkomSubjectRegister(onChange) {
         actions.append(action(resultList ? "Edit result" : "Edit", `Edit ${context}`, () => load(record)));
         if (!resultList) {
           actions.append(action("Delete", `Delete ${context}`, () => {
-            if (!window.confirm(`Delete the ${welkomSemester(record)} record for ${record.subject} and its result?`)) return;
+            if (!window.confirm(`Delete the ${welkomSemester(record)} record for ${record.subject} and its results?`)) return;
             records = records.filter(item => item.id !== record.id);
             if (editing === record.id) reset();
             commit("Record deleted.");
@@ -159,7 +176,7 @@ function createWelkomSubjectRegister(onChange) {
       });
       container.replaceChildren(...rows);
     }
-    const withResults = records.filter(record => record.result !== null);
+    const withResults = records.filter(hasWelkomResults);
     renderList(list, records, false);
     renderList(results, withResults, true);
     document.getElementById("subject-register-empty").hidden = records.length > 0;
@@ -185,7 +202,7 @@ function createWelkomSubjectRegister(onChange) {
     dirty = true;
     cancel.hidden = false;
     fields.subject.setCustomValidity("");
-    if (["subject", "semester", "metric", "result", "programme", "body", "threshold", "policy"].includes(event.target.name)) {
+    if (["subject", "semester", "individual", "programme", "body", "threshold", "policy"].includes(event.target.name)) {
       fields.confirmed.value = "";
     }
     syncForm();
@@ -204,27 +221,27 @@ function createWelkomSubjectRegister(onChange) {
       fields.subject.reportValidity();
       return;
     }
-    const individual = fields.metric.value === "individual";
-    const result = fields.result.valueAsNumber;
+    const percentage = field => field.value === "" ? null : field.valueAsNumber;
     const threshold = fields.threshold.valueAsNumber;
     const record = {
       id: editing ?? crypto.randomUUID(),
       subject,
       semester: fields.semester.value,
       role: fields.role.value,
-      metric: fields.metric.value,
-      result: Number.isFinite(result) ? result : null,
+      average: percentage(fields.average),
+      pass: percentage(fields.pass),
+      individual: percentage(fields.individual),
       programme: fields.programme.value,
       body: fields.body.value.trim(),
       threshold: !fields.threshold.disabled && Number.isFinite(threshold) ? threshold : null,
       policy: fields.policy.disabled ? "" : fields.policy.value.trim(),
-      confirmed: individual && fields.confirmed.value === "yes"
+      confirmed: !fields.confirmed.disabled && fields.confirmed.value === "yes"
     };
     const message = editing ? "Record updated." : "Record added.";
     records = editing ? records.map(item => item.id === editing ? record : item) : [...records, record];
     reset();
     commit(message);
-    if (record.result !== null) document.getElementById("subject-results").open = true;
+    if (hasWelkomResults(record)) document.getElementById("subject-results").open = true;
     fields.subject.focus();
   });
   cancel.addEventListener("click", () => {
@@ -235,7 +252,7 @@ function createWelkomSubjectRegister(onChange) {
   reset();
   renderRows();
   document.getElementById("subject-register").open = records.length > 0;
-  document.getElementById("subject-results").open = records.some(record => record.result !== null);
+  document.getElementById("subject-results").open = records.some(hasWelkomResults);
   return {
     read: () => records,
     hasUnsavedChanges: () => dirty

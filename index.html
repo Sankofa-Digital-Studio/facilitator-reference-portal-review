@@ -321,8 +321,8 @@
                 </label>
               </div>
               <details id="subject-result-inputs">
-                <summary>Result and grading context <span>(optional)</span></summary>
-                <fieldset aria-label="Result and grading context">
+                <summary>Results and grading context <span>(optional)</span></summary>
+                <fieldset aria-label="Results and grading context">
                 <div class="subject-form-row">
                   <label>Qualification or programme
                     <select name="programme">
@@ -337,16 +337,17 @@
                   <label>Assessment or awarding body
                     <input name="body" maxlength="120" autocomplete="off" />
                   </label>
-                  <label>Result type
-                    <select name="metric">
-                      <option value="">Choose result type</option>
-                      <option value="average">Class average</option>
-                      <option value="pass">Pass rate</option>
-                      <option value="individual">Individual final mark</option>
-                    </select>
+                </div>
+                <p>Enter any or all three percentages for this semester. Leave unknown results blank.</p>
+                <div class="subject-form-row">
+                  <label>Class average (%)
+                    <input name="average" type="number" min="0" max="100" step="0.01" inputmode="decimal" />
                   </label>
-                  <label>Result (%)
-                    <input name="result" type="number" min="0" max="100" step="0.01" inputmode="decimal" />
+                  <label>Pass rate (%)
+                    <input name="pass" type="number" min="0" max="100" step="0.01" inputmode="decimal" />
+                  </label>
+                  <label>Individual final mark (%)
+                    <input name="individual" type="number" min="0" max="100" step="0.01" inputmode="decimal" />
                   </label>
                 </div>
                 <div id="subject-grading-rule" hidden>
