@@ -22,3 +22,7 @@ The workflow begins with an unsigned draft, records the evidence for each claim 
 Run `npm ci` and `node serve.js`, then open http://127.0.0.1:4173 for Welkom or http://127.0.0.1:4173/demo.html for the synthetic demonstration. Run `npm test` for the rule checks. Install the Playwright browsers with `npx playwright install chromium webkit` and run `npm run test:browser` for the browser and print checks.
 
 See the [GitHub rollout guide](docs/github-rollout.md) for quality checks, security scanning, and environments.
+
+## Rights
+
+Copyright 2026 Sankofa Digital Studio. The original portal code is proprietary. See the [licence](LICENSE) and [Font Awesome notices](FONT-AWESOME-LICENSE.txt).
