@@ -74,3 +74,18 @@
 #import-report button { display: block; }
 #import-report button:disabled { background: #605c68; }
 @media screen { .register-note { grid-column: 1 / -1; } }
+
+.reference-tools button, .merge-panel button {
+  min-height:44px; padding:9px 14px; margin:4px 4px 4px 0; border-radius:8px;
+  background:#482d75; color:white; font-weight:600; font-size:14px;
+}
+.reference-tools a { display:block; padding:10px 0; text-decoration:underline; }
+.date-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:12px; margin:12px 0; }
+.date-fields input[type=date], .merge-panel select { display:block; width:100%; min-width:0; min-height:44px; padding:6px; background:white; border:1px solid #817593; border-radius:6px; }
+.date-fields label { align-self:center; }
+#date-error { color:#8d2020; font-weight:600; }
+#identity-review:not([hidden]) ~ *, #mark-check[hidden], #identity-review[hidden], #storage-warning[hidden] { display:none !important; }
+.merge-panel { margin:12px 0; padding:12px; border:1px solid #817593; background:white; border-radius:10px; white-space:normal; }
+.merge-panel label { display:block; margin-top:8px; }
+#letter-date { white-space:pre-line; }
+#identity-check-link:not([hidden]) { color:#673804; background:#fff4d8; text-align:left; padding:10px; text-decoration:underline; border-radius:6px; }

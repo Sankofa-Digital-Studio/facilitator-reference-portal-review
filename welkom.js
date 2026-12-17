@@ -371,6 +371,7 @@
 
     // Section Preview Modal (Preview full text of that section + Confirm or Cancel before saving)
     function openSectionPreview(sectionNum, nextStep) {
+      if (!canReview()) return;
       if (sectionNum === 1 && subjectRegister.hasUnsavedChanges()) {
         document.getElementById("subject-register").open = true;
         document.getElementById("subject-record-status").textContent = "Save or cancel the subject record before previewing Screen 1.";
@@ -487,6 +488,8 @@
 
     // Sync All Inputs, Subjects, Moderation & Narratives into the Live Printable Reference Letter
     function updateLiveLetter() {
+      checkIdentity();
+      datesValid();
       const candidate = document.getElementById("candidate-name").value.trim() || "2026 MTBS Facilitator / Lecturer";
       const dept = document.getElementById("candidate-dept").value.trim() || "";
       const evalName = document.getElementById("evaluator-name").value.trim() || "[Reviewer name and role]";
@@ -570,6 +573,104 @@
       updateLiveLetter();
       renderFullArtefactsTab();
     }
+const byId = id => document.getElementById(id);
+const person = byId("candidate-name");
+const identityPanel = byId("identity-review");
+let acceptedName = "";
+let needsDecision = false;
+
+function newReference() {
+  const url = new URL(location.href);
+  url.search = "";
+  url.hash = "register=" + crypto.randomUUID();
+  window.open(url.href, "_blank", "noopener");
+}
+byId("new-reference").onclick = byId("separate-person").onclick = newReference;
+byId("identity-check-link").onclick = () => canReview();
+byId("correct-name").onclick = () => {
+  switchMainTab("portal");
+  goToStep(1);
+  person.focus();
+};
+byId("same-person").onclick = () => {
+  if (!person.value.trim()) return byId("correct-name").click();
+  acceptedName = person.value.trim();
+  needsDecision = false;
+  updateLiveLetter();
+};
+
+function checkIdentity() {
+  const name = person.value.trim();
+  const evidence = subjectRegister.read().length || subjectRegister.hasUnsavedChanges() ||
+    selectedEndorsementText || ["delivery","conduct","materials","edtech"].some(k => byId("text-" + k).value.trim()) ||
+    ["service-start","service-end","issue-date"].some(id => byId(id).value) || byId("service-ongoing").checked;
+  if (!evidence) acceptedName = name;
+  needsDecision = !!evidence && acceptedName !== name;
+  identityPanel.hidden = !needsDecision;
+  byId("identity-check-link").hidden = !needsDecision;
+  byId("identity-message").textContent = needsDecision ?
+    "Use the existing subjects and observations for " + (name || "a blank name") +
+    "? For a different person, start a fresh tab. Review any names inside your observations." : "";
+  return !needsDecision;
+}
+function datesValid() {
+  const from = byId("service-start"), to = byId("service-end"), ongoing = byId("service-ongoing").checked;
+  to.disabled = ongoing;
+  const reversed = !ongoing && from.value && to.value && from.value > to.value;
+  const error = reversed ? "Service end must be on or after service start." : "";
+  to.setCustomValidity(error);
+  byId("date-error").textContent = error;
+  const format = input => input.value ? new Date(input.value+"T00:00:00Z").toLocaleDateString("en-GB",
+    { day:"numeric", month:"short", year:"numeric", timeZone:"UTC" }) : "pending MTBS";
+  byId("letter-date").textContent = "Academic year: 2026\nLetter date: " + format(byId("issue-date")) +
+    "\nService: " + (error ? "check dates before printing" : format(from) + " to " + (ongoing ? "present" : format(to)));
+  return !error;
+}
+document.querySelector(".date-fields").addEventListener("input", updateLiveLetter);
+function canReview() {
+  if (!checkIdentity()) {
+    switchMainTab("letter");
+    identityPanel.scrollIntoView({block:"center"});
+    return false;
+  }
+  if (!datesValid()) {
+    switchMainTab("portal");
+    goToStep(1);
+    const end = byId("service-end");
+    end.closest("details").open = true;
+    end.focus();
+    end.reportValidity();
+    return false;
+  }
+  return true;
+}
+byId("backup-register").onclick = async () => {
+  const feedback = byId("backup-message");
+  if (!await subjectRegister.refresh()) {
+    feedback.textContent = "Cannot read the saved register.";
+    return;
+  }
+  const rows = subjectRegister.read().map(row => {
+    const copy = {};
+    for (const key of ["subject","semester","role","average","pass","individual","body","programme","policy","threshold"]) {
+      copy[key] = row[key];
+    }
+    return copy;
+  });
+  if (!rows.length) {
+    feedback.textContent = "Save a subject before downloading.";
+    return;
+  }
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:"application/json"}));
+  link.download = "welkom-register-" + new Date().toISOString().slice(0,10) + ".json";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href),60000);
+  feedback.textContent = "Download requested for " + rows.length + " saved rows. Keep this file private.";
+};
+
     initWelkomPortal();
 const editor = document.getElementById("subject-record-form");
 const warning = document.getElementById("pending-subject");
@@ -598,6 +699,8 @@ editor.addEventListener("input", pendingNotice);
 editor.addEventListener("reset", () => queueMicrotask(pendingNotice));
 document.addEventListener("click", () => queueMicrotask(pendingNotice));
 window.addEventListener("beforeprint", () => {
+  checkIdentity();
+  datesValid();
   subjectRegister.refresh();
   pendingNotice();
 });
@@ -606,6 +709,7 @@ async function printDraft() {
     showToast("Check your saved register before printing.");
     return;
   }
+  if (!canReview()) return;
   pendingNotice();
   if (!warning.hidden) {
     warning.scrollIntoView({block:"center"});
@@ -615,7 +719,7 @@ async function printDraft() {
   window.print();
 }
 warning.querySelector("[data-print]").onclick = async () => {
-  if (await subjectRegister.refresh()) window.print();
+  if (await subjectRegister.refresh() && canReview()) window.print();
 };
 
 let temporary = false;

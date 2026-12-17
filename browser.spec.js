@@ -108,6 +108,7 @@ test("Welkom draft, register, endorsement and A4 printing", async ({ page, brows
       await field("body").fill("Example board");
       await field("threshold").fill("80");
       await field("policy").fill("Example result rule");
+      await field("markVerified").selectOption("yes");
       await field("confirmed").selectOption("yes");
     }
     await page.locator("#save-subject-record").click();
@@ -136,6 +137,7 @@ test("Welkom draft, register, endorsement and A4 printing", async ({ page, brows
   await expect(page.locator("#letter-distinction-badge")).toHaveText("1 distinction");
   await page.getByLabel("Facilitator name").fill("Avery Example");
 
+  await page.click("#same-person");
   await page.locator("#step-pill-5").click();
   const endorsement = page.locator("#endorsement-options button").last();
   await expect(endorsement).toHaveAttribute("aria-pressed", "false");
@@ -235,7 +237,7 @@ test("Welkom #8 #9 #11 local imports, conflicts and temporary details", async ({
   await expect(rowList(page)).not.toContainText("88%");
   const decide = async accept => {
     const dialog = page.waitForEvent("dialog");
-    const click = report.locator("button").click();
+    const click = report.getByRole("button",{name:/Replace entire/}).click();
     const prompt = await dialog;
     if (accept) await prompt.accept();
     else await prompt.dismiss();
@@ -262,6 +264,7 @@ test("Welkom #10 block accidental printing of superseded distinctions", async ({
   await field("body").fill("Example");
   await field("threshold").fill("80");
   await field("policy").fill("Example rule");
+  await field("markVerified").selectOption("yes");
   await field("confirmed").selectOption("yes");
   await saveRow(page);
   await expect(rowList(page)).toContainText("Distinction");
@@ -317,4 +320,152 @@ test("Welkom legacy register survives migration and a stale edit cannot silently
   await page.reload();
   await expect(rowList(page)).toContainText("New subject");
   await expect(rowList(page)).not.toContainText("Legacy");
+});
+
+async function importRegister(page, rows) {
+  await page.setInputFiles("#local-register-import", {
+    name:"register.json", mimeType:"application/json", buffer:Buffer.from(JSON.stringify(rows))
+  });
+  await expect(page.locator("#local-register-import")).toBeEnabled();
+  await expect(page.locator("#import-report")).toContainText("added");
+}
+
+test("Welkom #13 #17 keep identities apart and reject reversed dates", async ({page,context}) => {
+  await page.addInitScript(()=>{window.print=()=>window.didPrint=true;});
+  await page.goto("/");
+  await page.fill("#candidate-name","Avery Sample");
+  await beginSubject(page,"Statistics");
+  await saveRow(page);
+  await expect(rowList(page)).toContainText("Statistics");
+  await page.click("#step-pill-5");
+  await page.fill("#text-conduct","Private observation");
+  await page.locator("#endorsement-options button").last().click();
+  await page.click("#step-pill-1");
+  await page.fill("#candidate-name","Other Sample");
+  await page.click("#nav-letter");
+  await expect(page.locator("#identity-review")).toBeVisible();
+  await expect(page.locator("#letter-conduct-para")).toBeHidden();
+  await page.locator("#printable-letter-area [data-welkom-click='53']").click();
+  expect(await page.evaluate(()=>!!window.didPrint)).toBe(false);
+  const opened=context.waitForEvent("page");
+  await page.click("#separate-person");
+  const clean=await opened;
+  await expect(clean.locator("#active-register")).toContainText("Register ");
+  await expect(clean.locator("#candidate-name")).toHaveValue("");
+  await expect(clean.locator("#text-conduct")).toHaveValue("");
+  await expect(clean.locator("#letter-endorsement")).toContainText("pending");
+  await beginSubject(clean,"Fresh row");
+  await saveRow(clean);
+  await expect(rowList(clean)).toContainText("Fresh row");
+  await expect(rowList(clean)).not.toContainText("Statistics");
+  await clean.reload();
+  await expect(rowList(clean)).toContainText("Fresh row");
+  await page.bringToFront();
+  await page.click("#correct-name");
+  await page.fill("#candidate-name","Avery S.");
+  await page.click("#nav-letter");
+  await page.click("#same-person");
+  await expect(page.locator("#letter-conduct-para")).toContainText("Private observation");
+  await expect(page.locator("#letter-subjects-taught")).not.toContainText("Fresh row");
+  await page.click("#nav-portal");
+  await page.getByText("Service and letter dates",{exact:false}).first().click();
+  await page.fill("#service-start","2026-06-15");
+  await page.fill("#service-end","2026-05-01");
+  await expect(page.locator("#date-error")).toContainText("on or after");
+  await page.click("#nav-letter");
+  await page.locator("#printable-letter-area [data-welkom-click='53']").click();
+  await expect(page.locator("#service-end")).toBeFocused();
+  expect(await page.evaluate(()=>!!window.didPrint)).toBe(false);
+  await page.check("#service-ongoing");
+  await page.fill("#issue-date","2026-12-17");
+  await page.click("#nav-letter");
+  await page.emulateMedia({media:"print"});
+  await expect(page.locator("#letter-date")).toContainText("15 Jun 2026 to present");
+  await expect(page.locator("#letter-date")).toContainText("17 Dec 2026");
+});
+
+test("Welkom #14 #15 #16 #18 verify evidence, merge zero and restore a private backup", async ({page,context}) => {
+  await page.goto("/");
+  await page.fill("#candidate-name","Private name");
+  await beginSubject(page,"Accounts");
+  await page.click("#subject-result-inputs summary");
+  const field = name=>formField(page,name);
+  await field("individual").fill("86");
+  await field("pass").fill("92");
+  await field("average").fill("72");
+  await field("programme").selectOption({label:"Other"});
+  await field("body").fill("Example board");
+  await field("threshold").fill("80");
+  await field("policy").fill("Example rule");
+  await field("confirmed").selectOption("yes");
+  await saveRow(page);
+  await expect(rowList(page)).toContainText("Mark pending");
+  await expect(rowList(page)).not.toContainText("Distinction");
+  await rowList(page).getByRole("button",{name:/Edit Accounts/}).click();
+  await field("markVerified").selectOption("yes");
+  await saveRow(page);
+  await expect(rowList(page)).toContainText("Distinction");
+  const a={subject:"Accounts",semester:1,role:"facilitated"};
+  await importRegister(page,[{...a,average:0},{...a,subject:"Invalid",average:72.345},{...a,subject:"Legacy",result:90}]);
+  const report=page.locator("#import-report");
+  await expect(report).toContainText("2 rejected");
+  await expect(report).toContainText("decimal places");
+  await expect(report).toContainText("metric");
+  await report.locator("summary").click();
+  await report.locator("[name=average]").selectOption("use");
+  await report.getByText("Apply selected changes").click();
+  await expect(rowList(page)).toContainText("Class average 0%");
+  await expect(rowList(page)).toContainText("Pass rate 92%");
+  await expect(rowList(page)).toContainText("Distinction");
+  const download = page.waitForEvent("download");
+  await page.click("#backup-register");
+  const stream=await (await download).createReadStream();
+  const chunks=[];
+  for await (const data of stream) chunks.push(data);
+  const json=Buffer.concat(chunks).toString();
+  expect(json).not.toMatch(/Private name|confirmed|markVerified/);
+  const restored=await context.newPage();
+  await restored.goto("/#register=aaaaaaa1-1111-4111-a111-111111111111");
+  await restored.locator("#subject-register summary").first().click();
+  await importRegister(restored,JSON.parse(json));
+  await expect(rowList(restored)).toContainText("Class average 0%");
+  await expect(rowList(restored)).toContainText("Mark pending");
+  await expect(rowList(restored)).not.toContainText("Distinction");
+  await page.bringToFront();
+  await importRegister(page,[{...a,individual:90}]);
+  await report.locator("summary").click();
+  await report.locator("[name=individual]").selectOption("use");
+  await report.getByText("Apply selected changes").click();
+  await expect(rowList(page)).toContainText("Mark pending");
+  await expect(rowList(page)).not.toContainText("Distinction");
+});
+
+test("Welkom #18 temporary storage stays visible and permits a local backup", async ({page}) => {
+  await page.addInitScript(()=>Object.defineProperty(window,"indexedDB",{value:undefined}));
+  await page.goto("/");
+  await beginSubject(page,"Temporary");
+  await saveRow(page);
+  await expect(rowList(page)).toContainText("Temporary");
+  await page.click("#nav-letter");
+  await expect(page.locator("#storage-warning")).toBeVisible();
+  await expect(page.locator("body")).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.click("#nav-portal");
+  const pending = page.waitForEvent("download");
+  await page.click("#backup-register");
+  expect((await pending).suggestedFilename()).toMatch(/welkom-register-.*\.json$/);
+});
+
+test("Welkom #15 a legacy rule check cannot verify a mark", async ({page}) => {
+  await page.goto("/");
+  await page.evaluate(()=>localStorage.setItem("mtbs_welkom_2026_subject_register_v1",JSON.stringify([
+    {id:"legacy",subject:"Example",semester:"1",role:"facilitated",individual:91,confirmed:true,
+      threshold:80,programme:"Other",body:"Example board",policy:"Example policy"}
+  ])));
+  await page.reload();
+  await expect(rowList(page)).toContainText("Mark pending");
+  await page.click("#nav-letter");
+  await page.emulateMedia({media:"print"});
+  await expect(page.locator("#letter-distinction-badge")).toBeHidden();
+  await expect(page.locator("#letter-marks-table-container")).toContainText("Mark pending MTBS verification");
 });

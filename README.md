@@ -4,9 +4,17 @@ The production entry point is the Welkom reference draft. Users can enter known 
 
 ## Record a subject
 
-Open the [Welkom portal](https://facilitator-reference-portal-review.vercel.app/) and add one row per subject and semester. Enter any combination of class average, individual mark and pass rate. Leave unknown percentages blank. Zero means a measured result of 0%. Only an individual mark can support a distinction, subject to confirmation and the applicable grading rule.
+Open the [Welkom portal](https://facilitator-reference-portal-review.vercel.app/) and add one row per subject and semester. Enter any combination of class average, individual mark and pass rate. Leave unknown percentages blank. Zero means a measured result of 0%. Only a verified individual mark can support a distinction under a checked grading rule.
 
 Older single-result rows load into the matching field. Use the same browser profile and site to access saved rows. Keep exports private and use fictional examples in [issue reports](https://github.com/Sankofa-Digital-Studio/facilitator-reference-portal-review/issues/new/choose).
+
+## Preparing a reference
+
+Use **New reference** for a different facilitator. It opens a blank tab with its own local register. Reopen a saved register by its short identifier in **Open a local register**. Anyone using the same browser profile can access these registers. Use a private profile on shared devices. A name correction requires confirmation when there is evidence. Check any names already in narrative text.
+
+The optional service dates and letter date are separate from the academic year. Leave missing dates pending. A distinction requires both a checked result record and a checked grading rule. Existing marks need a fresh mark check.
+
+**Download register backup** saves the active register as private JSON. It excludes names from the reference form, reviewer observations, letterhead and verification decisions. Check free-text subject and policy fields before sharing. Use **Compare and merge** to choose changed fields. Blank incoming values do not clear saved values unless explicitly selected. An entire-row replacement clears both confirmations.
 
 ## Protect your work
 

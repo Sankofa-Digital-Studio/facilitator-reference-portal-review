@@ -247,8 +247,28 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="register-note reference-tools">
+            <button type="button" id="new-reference">New reference</button>
+            <details><summary>Open a local register</summary>
+              <p>Opens a separate tab. Only subject rows are stored. Check who they belong to before using them.</p>
+              <div id="register-links"></div>
+            </details>
+            <p id="active-register"></p>
+          </div>
+          <details class="register-note">
+            <summary>Service and letter dates (optional)</summary>
+            <p>Leave unknown dates blank for MTBS. The academic year is separate.</p>
+            <div class="date-fields">
+              <label>Service start<input type="date" id="service-start"></label>
+              <label>Service end<input type="date" id="service-end"></label>
+              <label><input type="checkbox" id="service-ongoing"> Still serving</label>
+              <label>Letter issue date<input type="date" id="issue-date"></label>
+            </div>
+            <p id="date-error" role="alert"></p>
+          </details>
           <p class="register-note">Saved subject rows stay in this browser. Your name, reference text and reviewer details are temporary. Print a copy before refreshing or leaving.</p>
           <div>
+            <button type="button" id="identity-check-link" hidden>Check the name and existing evidence before printing</button>
             <label for="candidate-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Facilitator name</label>
             <input type="text" id="candidate-name" value="" data-welkom-input="0" placeholder="Enter full name" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-mtbs-navy focus:border-mtbs-navy outline-none" />
           </div>
@@ -278,6 +298,11 @@
         <details id="subject-register" class="accordion-card subject-panel">
           <summary>Subject and semester records <span id="count-subject-records">0</span></summary>
           <div class="subject-panel-body">
+            <div class="reference-tools">
+              <button type="button" id="backup-register">Download register backup</button>
+              <p>Private JSON file with saved subject rows only. Keep it safe. Importing requires fresh verification.</p>
+              <p id="backup-message" role="status"></p>
+            </div>
             <label for="local-register-import">Import saved register (JSON)</label><input id="local-register-import" type="file" accept=".json,application/json" aria-describedby="local-register-status"><p id="local-register-status" role="status">Imports stay in this browser. MTBS still needs to confirm subject assignments, roles, marks and any distinction rule.</p><div id="import-report" role="status"></div><p id="subject-register-empty">Add a subject for each semester you actually facilitated or moderated.</p>
             <ul id="subject-record-list" class="subject-record-list"></ul>
             <form id="subject-record-form">
@@ -351,6 +376,9 @@
                     <input name="individual" type="number" min="0" max="100" step="0.01" inputmode="decimal" />
                   </label>
                 </div>
+                <label id="mark-check" hidden>Individual mark verification
+                  <select name="markVerified"><option value="">Pending MTBS review</option><option value="yes">I checked this mark against the result record</option></select>
+                </label>
                 <div id="subject-grading-rule" hidden>
                   <p>To report a distinction, choose the programme and enter its awarding or assessment body. Use that body's published rule for the specific qualification and assessment.</p>
                   <div id="subject-grading-confirmation" hidden>
@@ -1122,6 +1150,16 @@
           </button>
         </div>
 
+        <aside id="identity-review" class="register-note reference-tools" hidden role="alert">
+          <strong>Check the facilitator before using this evidence.</strong>
+          <p id="identity-message"></p>
+          <div class="no-print">
+            <button type="button" id="same-person">Same person - keep evidence</button>
+            <button type="button" id="separate-person">Start a separate reference</button>
+            <button type="button" id="correct-name">Return to name</button>
+          </div>
+        </aside>
+        <p id="storage-warning" class="register-note no-print" hidden>Temporary register. Download a backup before leaving.</p>
         <aside id="pending-subject" role="alert" hidden>
           <strong></strong>
           <div class="no-print">
@@ -1149,7 +1187,7 @@
           </div>
           <div class="text-xs text-slate-600 sm:text-right font-serif">
             <div class="font-bold text-slate-800">ACADEMIC REFERENCE DRAFT</div>
-            <div id="letter-date">Date: 2026 Academic Year</div>
+            <div id="letter-date">Academic year: 2026</div>
           </div>
         </div>
 

@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## [v1.2.0](https://github.com/Sankofa-Digital-Studio/facilitator-reference-portal-review/releases/tag/v1.2.0) - 2026-12-17
+
+### Added
+
+- Separate local registers for new references and confirmation when correcting a name (#13).
+- Field-by-field conflict resolution, optional service and issue dates, and private JSON backups (#16, #17, #18).
+
+### Fixed
+
+- Validate imported percentages against editor constraints and explain rejected rows (#14).
+- Require independent mark and rule verification for distinctions. Legacy and restored marks require verification (#15).
+
 ## [v1.1.0](https://github.com/Sankofa-Digital-Studio/facilitator-reference-portal-review/releases/tag/v1.1.0) - 2026-12-17
 
 ### Fixed
