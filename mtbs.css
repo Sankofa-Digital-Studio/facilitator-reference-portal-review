@@ -114,3 +114,5 @@
  .topic-card button {min-height:44px}
  .topic-card button span {display:none}
 }
+
+.topic:not([open]) > :not(summary) {display:none}
