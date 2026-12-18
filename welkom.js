@@ -597,6 +597,7 @@
           const pages = Math.ceil(items.length / size);
           const section = document.createElement("details");
           section.className = "topic";
+          section.setAttribute("name", "artefact-topic");
           section.open = opened[group] ?? group === 0;
           section.innerHTML = `<summary><span>${name}</span><small>${items.length} cards</small></summary>
             <div class="topic-pages" tabindex="0" aria-label="${name}">${Array.from({length:pages}, (_,i) =>
@@ -608,6 +609,11 @@
                 </article>`).join("")}</div>`).join("")}</div>
               ${pages > 1 ? `<div class="topic-controls"><button type="button" aria-label="Previous page">&larr;</button><span aria-live="polite"></span><button type="button" aria-label="Next page">&rarr;</button></div>` : ""}`;
           grid.append(section);
+          section.addEventListener("toggle", () => {
+            if (!section.open) return;
+            for (const other of grid.children) if (other !== section) other.open = false;
+            if (grid.getClientRects().length && section.getBoundingClientRect().top < 0) section.scrollIntoView({block:"start"});
+          });
           if (pages === 1) return;
           const track = section.querySelector(".topic-pages");
           const [prev,next] = section.querySelectorAll(".topic-controls button");
