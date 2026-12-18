@@ -469,3 +469,23 @@ test("Welkom #15 a legacy rule check cannot verify a mark", async ({page}) => {
   await expect(page.locator("#letter-distinction-badge")).toBeHidden();
   await expect(page.locator("#letter-marks-table-container")).toContainText("Mark pending MTBS verification");
 });
+
+test("Welkom compact artefacts, paging and return to top", async ({page}) => {
+  await page.goto("/");
+  await page.click("#nav-artefacts");
+  const topics = page.locator(".topic");
+  await expect(topics).toHaveCount(4);
+  await expect(page.locator(".topic-card")).toHaveCount(15);
+  const first = topics.first();
+  const size = page.viewportSize().width < 768 ? 2 : 4;
+  await expect(first.locator(".topic-page").first().locator("article")).toHaveCount(size);
+  await first.getByRole("button",{name:"Next page"}).click();
+  await expect(first.locator(".topic-controls span")).toHaveText("Page 2 of " + Math.ceil(7/size));
+  await topics.nth(1).locator("summary").click();
+  await expect(first.locator(".topic-pages")).toBeHidden();
+  await topics.nth(1).locator("article button").first().click();
+  await expect(page.locator("#cycler-subject-title")).toHaveText("Entrepreneurship & Business Management N5");
+  await page.evaluate(()=>window.scrollTo(0, document.body.scrollHeight));
+  await page.click("#back-top");
+  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(0);
+});

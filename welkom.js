@@ -1,118 +1,164 @@
 // Subject-Mapped Artefacts Cycler Data (Cycles through 2026 subjects with hosted URLs & inline previews)
     const SUBJECT_ARTEFACTS = [
-      {
-        subject: "Entrepreneurship & Business Management N6 (Semester 1 & 2)",
-        title: "Strategic Business Plan & SMME Case Study Canvas",
-        url: "https://mtbs-welkom-2026.github.io/ebm-n6-business-plan-canvas",
-        purpose: "Guide N6 students through compiling bankable business plans, SWOT matrices, and operational budgets aligned with South African SMME realities.",
-        audience: "EBM N6 Semester 1 & Semester 2 diploma candidates at MTBS Welkom.",
-        inlineHtml: `
-          <ul class="space-y-1.5 text-slate-700">
-            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Module Focus:</strong> Strategic Management, Franchising, and Financial Projections.</li>
-            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Interactive Feature:</strong> Live mark-allocation checklist mapped directly to DHET N6 National Examination rubrics.</li>
-          </ul>
-        `
-      },
-      {
-        subject: "Entrepreneurship & Business Management N5 (Calculations — Sem 1 & 2)",
-        title: "Interactive Break-Even, Mark-Up & Cash Budget Calculator Guide",
-        url: "https://mtbs-welkom-2026.github.io/ebm-n5-calculations-lab",
-        purpose: "Demystify N5 financial calculations (break-even units, gross profit percentages, and cash flow statements) using step-by-step worked formulas.",
-        audience: "EBM N5 students needing structured numerical confidence for Semester 1 and 2 exams.",
-        inlineHtml: `
-          <ul class="space-y-1.5 text-slate-700">
-            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Formula Scaffolding:</strong> Breaks every multi-mark calculation into 4 repeatable steps so students earn method marks even on complex scenarios.</li>
-            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Self-Check Mode:</strong> Instant answer verification for past-paper calculation drills.</li>
-          </ul>
-        `
-      },
-      {
-        subject: "Financial Accounting N4 (Semester 1)",
-        title: "Subsidiary Journals, General Ledger & Trial Balance Visualizer",
-        url: "https://mtbs-welkom-2026.github.io/fin-accounting-n4-ledger",
-        purpose: "Help first-semester accounting students trace source documents into CRJ/CPJ journals and post accurately to the General Ledger.",
-        audience: "Financial Accounting N4 Semester 1 cohort.",
-        inlineHtml: `
-          <ul class="space-y-1.5 text-slate-700">
-            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Double-Entry Traceability:</strong> Color-coded debit/credit mapping for VAT, Bank Reconciliation, and Debtors/Creditors control accounts.</li>
-            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Exam Readiness:</strong> Includes timed 45-minute Trial Balance balancing exercises.</li>
-          </ul>
-        `
-      },
-      {
-        subject: "Computer Practice N5 & N6 (Semester 1 & 2)",
-        title: "Advanced Spreadsheet Formulas, Mail Merge & Database Lab Pack",
-        url: "https://mtbs-welkom-2026.github.io/computer-practice-n5-n6",
-        purpose: "Prepare N5 and N6 students for practical computer examinations covering nested IF/VLOOKUP functions, mail merge, and MS Access queries.",
-        audience: "Computer Practice N5 & N6 practical lab students.",
-        inlineHtml: `
-          <ul class="space-y-1.5 text-slate-700">
-            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Practical Accuracy:</strong> Step-by-step keyboard shortcut sheets and print-layout verification checklists to prevent formatting mark loss.</li>
-            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Timed Simulations:</strong> Mirrors exact DHET practical exam timing and file-naming rules.</li>
-          </ul>
-        `
-      },
-      {
-        subject: "Bookkeeping Course (Semester 1)",
-        title: "Foundational Bookkeeping Cycle & Source Document Workbook",
-        url: "https://mtbs-welkom-2026.github.io/bookkeeping-sem1-workbook",
-        purpose: "Build rock-solid foundational bookkeeping literacy from cash slips and invoices to petty cash and monthly bank reconciliations.",
-        audience: "Semester 1 Occupational Bookkeeping students.",
-        inlineHtml: `
-          <ul class="space-y-1.5 text-slate-700">
-            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Real-World Documents:</strong> Uses realistic South African tax invoices and bank statements for hands-on ledger entry practice.</li>
-          </ul>
-        `
-      },
-      {
-        subject: "Office Practice N4 (Semester 2)",
-        title: "Modern Office Administration, Reception & Filing Simulation",
-        url: "https://mtbs-welkom-2026.github.io/office-practice-n4-sim",
-        purpose: "Equip Semester 2 learners with practical administrative workflows, business correspondence standards, and records management systems.",
-        audience: "Office Practice N4 Semester 2 students.",
-        inlineHtml: `
-          <ul class="space-y-1.5 text-slate-700">
-            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Workplace Readiness:</strong> Covers alphabetical/numerical filing protocols, petty cash vouchers, and professional telephone etiquette.</li>
-          </ul>
-        `
-      },
-      {
-        subject: "CompTIA A+ (Core 1 & Core 2 Hardware/Software)",
-        title: "PC Hardware Diagnostics & Troubleshooting Lab Guide",
-        url: "https://mtbs-welkom-2026.github.io/comptia-aplus-labs",
-        purpose: "Provide structured hardware assembly, BIOS/UEFI configuration, OS troubleshooting, and security command-line labs.",
-        audience: "ICT technical support students preparing for CompTIA A+ certification.",
-        inlineHtml: `
-          <ul class="space-y-1.5 text-slate-700">
-            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Hands-On Diagnostics:</strong> Fault-tree troubleshooting scenarios covering POST beep codes, storage partitioning, and Windows CLI tools.</li>
-          </ul>
-        `
-      },
-      {
-        subject: "Cisco Networking Essentials",
-        title: "IPv4 Subnetting & Packet Tracer Topology Workbook",
-        url: "https://mtbs-welkom-2026.github.io/cisco-networking-essentials",
-        purpose: "Simplify OSI model layers, IPv4/IPv6 addressing, router/switch configuration, and SOHO wireless security.",
-        audience: "Cisco Networking Essentials cohorts at MTBS Welkom.",
-        inlineHtml: `
-          <ul class="space-y-1.5 text-slate-700">
-            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Visual Subnetting:</strong> Binary-to-decimal subnetting cheat sheets paired with guided Cisco Packet Tracer topology labs.</li>
-          </ul>
-        `
-      },
-      {
-        subject: "Introduction to JavaScript",
-        title: "Interactive DOM Manipulation & Logic Sandbox",
-        url: "https://mtbs-welkom-2026.github.io/intro-javascript-sandbox",
-        purpose: "Introduce programming fundamentals—variables, functions, arrays, events, and DOM updates—through live browser mini-projects.",
-        audience: "Beginner web/software development students.",
-        inlineHtml: `
-          <ul class="space-y-1.5 text-slate-700">
-            <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i><strong>Project-Based Learning:</strong> Students build an interactive grade calculator and task tracker while mastering clean ES6 syntax.</li>
-          </ul>
-        `
-      }
-    ];
+  {
+    "subject": "Computer Practice N5",
+    "tag": "N5",
+    "summary": "Spreadsheet formulas, mail merge and practical computer tasks for N5 students.",
+    "group": 0,
+    "title": "Computer Practice N5",
+    "purpose": "Spreadsheet formulas, mail merge and practical computer tasks for N5 students.",
+    "audience": "Computer Practice N5 students.",
+    "inlineHtml": "<p>Spreadsheet formulas, mail merge and practical computer tasks for N5 students.</p>"
+  },
+  {
+    "subject": "Computer Practice N6",
+    "tag": "N6",
+    "summary": "Advanced spreadsheet functions and database queries for N6 students.",
+    "group": 0,
+    "title": "Computer Practice N6",
+    "purpose": "Advanced spreadsheet functions and database queries for N6 students.",
+    "audience": "Computer Practice N6 students.",
+    "inlineHtml": "<p>Advanced spreadsheet functions and database queries for N6 students.</p>"
+  },
+  {
+    "subject": "Information Processing N6",
+    "tag": "IP N6",
+    "summary": "Practical typing and information processing support for N6 students.",
+    "group": 0,
+    "title": "Information Processing N6",
+    "purpose": "Practical typing and information processing support for N6 students.",
+    "audience": "Information Processing N6 students.",
+    "inlineHtml": "<p>Practical typing and information processing support for N6 students.</p>"
+  },
+  {
+    "subject": "Typing skills",
+    "tag": "All levels",
+    "summary": "Typing instruction for computer students, with a focus on accuracy and fluency.",
+    "group": 0,
+    "title": "Typing skills",
+    "purpose": "Typing instruction for computer students, with a focus on accuracy and fluency.",
+    "audience": "All computer students.",
+    "inlineHtml": "<p>Typing instruction for computer students, with a focus on accuracy and fluency.</p>"
+  },
+  {
+    "subject": "Student programs",
+    "tag": "All levels",
+    "summary": "Programs created for students to practise computer skills.",
+    "group": 0,
+    "title": "Student programs",
+    "purpose": "Programs created for students to practise computer skills.",
+    "audience": "All computer students.",
+    "inlineHtml": "<p>Programs created for students to practise computer skills.</p>"
+  },
+  {
+    "subject": "Keyboard shortcuts",
+    "tag": "All levels",
+    "summary": "Keyboard shortcuts for common tasks, helping students work with fewer repeated steps.",
+    "group": 0,
+    "title": "Keyboard shortcuts",
+    "purpose": "Keyboard shortcuts for common tasks, helping students work with fewer repeated steps.",
+    "audience": "All computer students.",
+    "inlineHtml": "<p>Keyboard shortcuts for common tasks, helping students work with fewer repeated steps.</p>"
+  },
+  {
+    "subject": "Computer productivity",
+    "tag": "All levels",
+    "summary": "Practical guidance on using computers effectively for everyday coursework.",
+    "group": 0,
+    "title": "Computer productivity",
+    "purpose": "Practical guidance on using computers effectively for everyday coursework.",
+    "audience": "All computer students.",
+    "inlineHtml": "<p>Practical guidance on using computers effectively for everyday coursework.</p>"
+  },
+  {
+    "subject": "Entrepreneurship & Business Management N5",
+    "title": "Interactive Break-Even, Mark-Up & Cash Budget Calculator Guide",
+    "url": "https://mtbs-welkom-2026.github.io/ebm-n5-calculations-lab",
+    "purpose": "Demystify N5 financial calculations (break-even units, gross profit percentages, and cash flow statements) using step-by-step worked formulas.",
+    "audience": "Entrepreneurship & Business Management N5 students.",
+    "inlineHtml": "\n          <ul class=\"space-y-1.5 text-slate-700\">\n            <li><i class=\"fa-solid fa-check text-emerald-600 mr-1.5\"></i><strong>Formula Scaffolding:</strong> Breaks every multi-mark calculation into 4 repeatable steps so students earn method marks even on complex scenarios.</li>\n            <li><i class=\"fa-solid fa-check text-emerald-600 mr-1.5\"></i><strong>Self-Check Mode:</strong> Instant answer verification for past-paper calculation drills.</li>\n          </ul>\n        ",
+    "group": 1,
+    "tag": "N5",
+    "summary": "Worked examples of break-even points, mark-ups and cash budgets."
+  },
+  {
+    "subject": "Entrepreneurship & Business Management N6",
+    "title": "Strategic Business Plan & SMME Case Study Canvas",
+    "url": "https://mtbs-welkom-2026.github.io/ebm-n6-business-plan-canvas",
+    "purpose": "Guide N6 students through compiling bankable business plans, SWOT matrices, and operational budgets aligned with South African SMME realities.",
+    "audience": "Entrepreneurship & Business Management N6 students.",
+    "inlineHtml": "\n          <ul class=\"space-y-1.5 text-slate-700\">\n            <li><i class=\"fa-solid fa-check text-emerald-600 mr-1.5\"></i><strong>Module Focus:</strong> Strategic Management, Franchising, and Financial Projections.</li>\n            <li><i class=\"fa-solid fa-check text-emerald-600 mr-1.5\"></i><strong>Interactive Feature:</strong> Live mark-allocation checklist mapped directly to DHET N6 National Examination rubrics.</li>\n          </ul>\n        ",
+    "group": 1,
+    "tag": "N6",
+    "summary": "Business planning, SWOT analysis and operating budgets for small businesses."
+  },
+  {
+    "subject": "Office Practice N4",
+    "title": "Modern Office Administration, Reception & Filing Simulation",
+    "url": "https://mtbs-welkom-2026.github.io/office-practice-n4-sim",
+    "purpose": "Equip learners with practical administrative workflows, business correspondence standards, and records management systems.",
+    "audience": "Office Practice N4 students.",
+    "inlineHtml": "\n          <ul class=\"space-y-1.5 text-slate-700\">\n            <li><i class=\"fa-solid fa-check text-emerald-600 mr-1.5\"></i><strong>Workplace Readiness:</strong> Covers alphabetical/numerical filing protocols, petty cash vouchers, and professional telephone etiquette.</li>\n          </ul>\n        ",
+    "group": 1,
+    "tag": "N4",
+    "summary": "Reception, filing and professional business correspondence."
+  },
+  {
+    "subject": "Financial Accounting N4",
+    "title": "Subsidiary Journals, General Ledger & Trial Balance Visualizer",
+    "url": "https://mtbs-welkom-2026.github.io/fin-accounting-n4-ledger",
+    "purpose": "Help accounting students trace source documents into CRJ/CPJ journals and post accurately to the General Ledger.",
+    "audience": "Financial Accounting N4 students.",
+    "inlineHtml": "\n          <ul class=\"space-y-1.5 text-slate-700\">\n            <li><i class=\"fa-solid fa-check text-emerald-600 mr-1.5\"></i><strong>Double-Entry Traceability:</strong> Color-coded debit/credit mapping for VAT, Bank Reconciliation, and Debtors/Creditors control accounts.</li>\n            <li><i class=\"fa-solid fa-check text-emerald-600 mr-1.5\"></i><strong>Exam Readiness:</strong> Includes timed 45-minute Trial Balance balancing exercises.</li>\n          </ul>\n        ",
+    "group": 2,
+    "tag": "N4",
+    "summary": "Trace source documents through journals, ledgers and trial balances."
+  },
+  {
+    "subject": "Bookkeeping Course",
+    "title": "Foundational Bookkeeping Cycle & Source Document Workbook",
+    "url": "https://mtbs-welkom-2026.github.io/bookkeeping-sem1-workbook",
+    "purpose": "Build rock-solid foundational bookkeeping literacy from cash slips and invoices to petty cash and monthly bank reconciliations.",
+    "audience": "Bookkeeping Course students.",
+    "inlineHtml": "\n          <ul class=\"space-y-1.5 text-slate-700\">\n            <li><i class=\"fa-solid fa-check text-emerald-600 mr-1.5\"></i><strong>Real-World Documents:</strong> Uses realistic South African tax invoices and bank statements for hands-on ledger entry practice.</li>\n          </ul>\n        ",
+    "group": 2,
+    "tag": "Bookkeeping",
+    "summary": "Practise recording invoices, petty cash and bank reconciliations."
+  },
+  {
+    "subject": "CompTIA A+",
+    "title": "PC Hardware Diagnostics & Troubleshooting Lab Guide",
+    "url": "https://mtbs-welkom-2026.github.io/comptia-aplus-labs",
+    "purpose": "Provide structured hardware assembly, BIOS/UEFI configuration, OS troubleshooting, and security command-line labs.",
+    "audience": "CompTIA A+ students.",
+    "inlineHtml": "\n          <ul class=\"space-y-1.5 text-slate-700\">\n            <li><i class=\"fa-solid fa-check text-emerald-600 mr-1.5\"></i><strong>Hands-On Diagnostics:</strong> Fault-tree troubleshooting scenarios covering POST beep codes, storage partitioning, and Windows CLI tools.</li>\n          </ul>\n        ",
+    "group": 3,
+    "tag": "Hardware & software",
+    "summary": "Hardware diagnostics and troubleshooting for Core 1 and Core 2."
+  },
+  {
+    "subject": "Cisco Networking Essentials",
+    "title": "IPv4 Subnetting & Packet Tracer Topology Workbook",
+    "url": "https://mtbs-welkom-2026.github.io/cisco-networking-essentials",
+    "purpose": "Simplify OSI model layers, IPv4/IPv6 addressing, router/switch configuration, and SOHO wireless security.",
+    "audience": "Cisco Networking Essentials students.",
+    "inlineHtml": "\n          <ul class=\"space-y-1.5 text-slate-700\">\n            <li><i class=\"fa-solid fa-check text-emerald-600 mr-1.5\"></i><strong>Visual Subnetting:</strong> Binary-to-decimal subnetting cheat sheets paired with guided Cisco Packet Tracer topology labs.</li>\n          </ul>\n        ",
+    "group": 3,
+    "tag": "Networking",
+    "summary": "Subnetting and network topologies in Cisco Packet Tracer."
+  },
+  {
+    "subject": "Introduction to JavaScript",
+    "title": "Interactive DOM Manipulation & Logic Sandbox",
+    "url": "https://mtbs-welkom-2026.github.io/intro-javascript-sandbox",
+    "purpose": "Introduce programming fundamentals—variables, functions, arrays, events, and DOM updates—through live browser mini-projects.",
+    "audience": "Introduction to JavaScript students.",
+    "inlineHtml": "\n          <ul class=\"space-y-1.5 text-slate-700\">\n            <li><i class=\"fa-solid fa-check text-emerald-600 mr-1.5\"></i><strong>Project-Based Learning:</strong> Students build an interactive grade calculator and task tracker while mastering clean ES6 syntax.</li>\n          </ul>\n        ",
+    "group": 3,
+    "tag": "Programming",
+    "summary": "Browser projects using functions, events and page updates."
+  }
+];
 
     let currentArtefactIndex = 0;
     let selectedEdtechValueText = "";
@@ -187,13 +233,13 @@
     const ARTEFACT_UNPUBLISHED_NOTE = "Hosted copy available on request";
     function renderCurrentArtefact() {
       const item = SUBJECT_ARTEFACTS[currentArtefactIndex];
-      document.getElementById("artefact-counter-badge").textContent = `Subject ${currentArtefactIndex + 1} of ${SUBJECT_ARTEFACTS.length}`;
+      document.getElementById("artefact-counter-badge").textContent = `Card ${currentArtefactIndex + 1} of ${SUBJECT_ARTEFACTS.length}`;
       document.getElementById("cycler-subject-title").textContent = item.subject;
       document.getElementById("cycler-artefact-name").textContent = item.title;
       document.getElementById("cycler-purpose").innerHTML = `<strong>Purpose:</strong> ${item.purpose}`;
       document.getElementById("cycler-audience").innerHTML = `<strong>Intended Audience:</strong> ${item.audience}`;
       const extBtn = document.getElementById("btn-external-url");
-      if (ARTEFACTS_PUBLISHED) {
+      if (ARTEFACTS_PUBLISHED && item.url) {
         document.getElementById("cycler-url-display").textContent = item.url;
         extBtn.href = item.url;
         extBtn.classList.remove("hidden");
@@ -540,32 +586,63 @@
     // Populate Full Artefacts Tab (All 9 Subject Artefacts with 1 bullet per line)
     function renderFullArtefactsTab() {
       const grid = document.getElementById("full-artefacts-grid");
-      grid.innerHTML = SUBJECT_ARTEFACTS.map((item, idx) => `
-        <div class="border border-slate-200 rounded-2xl p-5 bg-slate-50/70 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-blue-100 text-mtbs-navy px-2.5 py-0.5 rounded-full">Subject ${idx + 1} of ${SUBJECT_ARTEFACTS.length}</span>
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${item.subject}</h3>
-            <p class="text-xs font-bold text-mtbs-blue">${item.title}</p>
-            <div class="text-xs text-slate-700 space-y-1.5 bg-white p-3.5 rounded-xl border border-slate-200 leading-relaxed">
-              <p><strong class="text-mtbs-navy">Purpose:</strong> ${item.purpose}</p>
-              <p><strong class="text-mtbs-navy">Intended Audience:</strong> ${item.audience}</p>
-            </div>
-            <div class="text-xs text-slate-700 bg-blue-50/60 p-3.5 rounded-xl border border-blue-100 leading-relaxed">
-              ${item.inlineHtml}
-            </div>
-          </div>
-          <div class="flex flex-col gap-2">
-            ${ARTEFACTS_PUBLISHED ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-amber-500 hover:bg-amber-400 text-mtbs-navy text-xs font-bold py-2.5 rounded-xl transition">
-              <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i>Open Hosted Live URL
-            </a>` : `<span class="w-full text-center bg-slate-200 text-slate-600 text-xs font-semibold py-2.5 rounded-xl">${ARTEFACT_UNPUBLISHED_NOTE}</span>`}
-            <button data-artefact-index="${idx}" class="w-full bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs font-semibold py-2.5 rounded-xl transition">
-              Evaluate on Screen 3 &rarr;
-            </button>
-          </div>
-        </div>
-      `).join("");
+      const mobile = matchMedia("(max-width: 767px)");
+      const groupNames = ["Computer practice & productivity", "Business & office practice", "Accounting & bookkeeping", "IT support, networking & coding"];
+      function render() {
+        const opened = Array.from(grid.children, el => el.open);
+        const size = mobile.matches ? 2 : 4;
+        grid.replaceChildren();
+        groupNames.forEach((name, group) => {
+          const items = SUBJECT_ARTEFACTS.filter(item => item.group === group);
+          const pages = Math.ceil(items.length / size);
+          const section = document.createElement("details");
+          section.className = "topic";
+          section.setAttribute("name", "artefact-topic");
+          section.open = opened[group] ?? group === 0;
+          section.innerHTML = `<summary><span>${name}</span><small>${items.length} cards</small></summary>
+            <div class="topic-pages" tabindex="0" aria-label="${name}">${Array.from({length:pages}, (_,i) =>
+              `<div class="topic-page">${items.slice(i*size,(i+1)*size).map(item =>
+                `<article class="topic-card">
+                 <h3>${item.subject}</h3>
+                 <p>${item.summary}</p>
+                 <button type="button" data-artefact-index="${SUBJECT_ARTEFACTS.indexOf(item)}" aria-label="Review ${item.subject} on Screen 3">Review <span>on Screen 3 </span>&rarr;</button>
+                </article>`).join("")}</div>`).join("")}</div>
+              ${pages > 1 ? `<div class="topic-controls"><button type="button" aria-label="Previous page">&larr;</button><span aria-live="polite"></span><button type="button" aria-label="Next page">&rarr;</button></div>` : ""}`;
+          grid.append(section);
+          section.addEventListener("toggle", () => {
+            if (!section.open) return;
+            for (const other of grid.children) if (other !== section) other.open = false;
+            if (grid.getClientRects().length && section.getBoundingClientRect().top < 0) section.scrollIntoView({block:"start"});
+          });
+          if (pages === 1) return;
+          const track = section.querySelector(".topic-pages");
+          const [prev,next] = section.querySelectorAll(".topic-controls button");
+          let page = 0;
+          function update() {
+            if (track.clientWidth) page = Math.round(track.scrollLeft / track.clientWidth);
+            prev.disabled = page === 0;
+            next.disabled = page >= pages - 1;
+            section.querySelector(".topic-controls span").textContent = "Page " + (page+1) + " of " + pages;
+          }
+          function move(delta) {
+            track.scrollTo({left:(page+delta)*track.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+          }
+          prev.onclick = () => move(-1);
+          next.onclick = () => move(1);
+          track.onkeydown = e => {
+            if (["ArrowLeft","ArrowRight"].includes(e.key)) {
+              e.preventDefault();
+              move(e.key === "ArrowLeft" ? -1 : 1);
+            }
+          };
+          track.onscroll = update;
+          section.ontoggle = update;
+          update();
+        });
+      }
+      mobile.addEventListener("change",render);
+      render();
     }
-
     // Initialize Page Immediately on DOM Parse
     function initWelkomPortal() {
       renderCurrentArtefact();
@@ -838,3 +915,14 @@ document.querySelectorAll("[data-welkom-input]").forEach(control => {
     }
   });
 });
+
+const backTop = document.getElementById("back-top");
+function syncBackTop() {
+  backTop.hidden = window.scrollY < 80;
+}
+window.addEventListener("scroll", syncBackTop, {passive:true});
+syncBackTop();
+backTop.onclick = () => {
+  document.querySelector("header nav .bg-amber-500")?.focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+};
