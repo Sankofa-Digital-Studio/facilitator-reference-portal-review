@@ -329,6 +329,7 @@
                   <option value="Management Communication N4"></option>
                   <option value="Personnel Management and Labour Relations"></option>
                   <option value="Information Processing"></option>
+                  <option value="Information Processing N6"></option>
                 </datalist>
                 <label>Semester
                   <select name="semester" required>
@@ -1272,20 +1273,9 @@
     <!-- ===================================================================== -->
     <!-- TAB 2: FULL 2026 TEACHING ARTEFACTS PORTFOLIO                         -->
     <!-- ===================================================================== -->
-    <div id="view-artefacts" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-mtbs-navy">2026 Subject Artefacts &amp; Live Examples</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">Browse all subject-specific teaching artefacts, open their live hosted URLs, or evaluate them on Screen 03.</p>
-          </div>
-          <button data-welkom-click="54" class="bg-mtbs-navy hover:bg-mtbs-blue text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition">
-            <i class="fa-solid fa-pen-to-square mr-1.5"></i>Review teaching materials
-          </button>
-        </div>
-
-        <div id="full-artefacts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-      </div>
+    <div id="view-artefacts" class="hidden">
+      <h2>Teaching artefacts</h2>
+      <div id="full-artefacts-grid" class="topic-list"></div>
     </div>
 
     <!-- ===================================================================== -->
@@ -1313,6 +1303,7 @@
   <!-- ======================================================================= -->
   <!-- JAVASCRIPT LOGIC                                                        -->
   <!-- ======================================================================= -->
+  <button id="back-top" type="button" aria-label="Back to top" class="no-print" hidden>&uarr;<span> Back to top</span></button>
   <script src="./welkom-subjects.js"></script>
 
 
